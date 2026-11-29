@@ -61,6 +61,7 @@ target_link_libraries(kurodlg PRIVATE
     KF6::IconThemes
     KF6::WindowSystem
     tomlplusplus::tomlplusplus
+    Istar::Kirigami
 )
 
 install(TARGETS kurodlg ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

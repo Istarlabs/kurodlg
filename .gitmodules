@@ -1,3 +1,6 @@
 [submodule ".devscripts"]
 	path = .devscripts
 	url = https://github.com/Istarlabs/devscripts.git
+[submodule "external/istar-common"]
+	path = external/istar-common
+	url = https://github.com/Istarlabs/istar-common.git

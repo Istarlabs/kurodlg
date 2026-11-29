@@ -136,14 +136,15 @@ Q_SIGNALS:
 private:
     void done(bool accepted);
 
-    /// The bar on the task icon, over the Unity LauncherEntry interface the panel listens on.
+    /// The bar on the task icon of m_launcher, at the current value.
     void publishTaskProgress(bool visible);
 
     Mode m_mode = Mode::Progress;
     bool m_cancelled = false;
     bool m_autoClose = false;
     bool m_done = false;
-    QString m_launcherUri;
+    /// The desktop entry whose task carries the bar; empty for none.
+    QString m_launcher;
 
     int m_maximum = 0;
     int m_value = 0;

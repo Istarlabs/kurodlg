@@ -11,6 +11,9 @@
 #include "progressdialogadaptor.h"
 #include "progressjob.h"
 
+#include <istar/kirigami/aboutdata.h>
+#include <istar/kirigami/application.h>
+
 #include <KAboutData>
 #include <KCrash>
 #include <KLocalizedQmlContext>
@@ -29,7 +32,6 @@
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
-#include <QQuickStyle>
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QSocketNotifier>
@@ -536,19 +538,20 @@ int main(int argc, char* argv[])
     QApplication application(argc, argv);
 
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kurodlg"));
-    // The Breeze look of Qt Quick Controls; a style the user chose through the environment is theirs to keep.
-    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE"))
-    {
-        QQuickStyle::setStyle(u"org.kde.desktop"_s);
-    }
+    Istar::Kirigami::setupQuickStyle();
 
-    KAboutData about(u"kurodlg"_s, i18n("kurodlg"), QStringLiteral(KURODLG_VERSION),
-                     i18n("Dialogs for shell scripts and service menus: a progress window with a details area, "
-                          "a multi-field form, a window that shows a command's output, and notifications."),
-                     KAboutLicense::GPL_V3, i18n("© 2026 Pascal Klose"));
+    // The author, the homepage and the bug address come with it.
+    KAboutData about = Istar::Kirigami::aboutData({
+        .componentName = u"kurodlg"_s,
+        .displayName = i18n("kurodlg"),
+        .version = QStringLiteral(KURODLG_VERSION),
+        .shortDescription = i18n("Dialogs for shell scripts and service menus: a progress window with a details area, "
+                                 "a multi-field form, a window that shows a command's output, and notifications."),
+        .licence = KAboutLicense::GPL_V3,
+        .repository = u"kurodlg"_s,
+        .copyrightStatement = i18n("© 2026 Pascal Klose"),
+    });
     about.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);
-    about.addAuthor(i18n("Pascal Klose"));
-    about.setBugAddress(QByteArrayLiteral("https://github.com/Istarlabs/kurodlg/issues"));
 
     // What the window announces itself as (the Wayland app_id), and therefore the desktop entry the
     // panel looks the task up under. Without it there is no task for a progress bar to sit on.

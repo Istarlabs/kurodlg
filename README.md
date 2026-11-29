@@ -28,8 +28,10 @@ kirigami-addons, ECM and a C++26 compiler. On Fedora everything but the compiler
 `kf6-kirigami-addons-devel` and `extra-cmake-modules`. At run time the windows also load
 `qqc2-desktop-style` (the Breeze look of Qt Quick Controls); `QT_QUICK_CONTROLS_STYLE` overrides it.
 
-The scripts in `Scripts/` come from [devscripts](https://github.com/Istarlabs/devscripts), pinned as a submodule: clone
-with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone.
+Two submodules come with it: [istar-common](https://github.com/Istarlabs/istar-common), which the build needs - what
+the Istarlabs KDE applications set up alike - and [devscripts](https://github.com/Istarlabs/devscripts), where the
+scripts in `Scripts/` come from. Clone with `git clone --recurse-submodules`, or run
+`git submodule update --init --recursive` in an existing clone.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX="$HOME/.local"
