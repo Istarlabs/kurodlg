@@ -3,3 +3,6 @@ build/
 /.idea
 graphify-out/
 /Data/
+# A form file to try --configure on, and the backup its first save leaves.
+/forms.toml
+/forms.toml.bak
