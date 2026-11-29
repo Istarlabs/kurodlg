@@ -42,6 +42,9 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
 # find them would produce a program that fails on its first window, so they are checked here.
 find_package(KF6KirigamiAddons REQUIRED)
 
+# --file reads form profiles from TOML. Fedora: tomlplusplus-devel.
+find_package(tomlplusplus 3 REQUIRED)
+
 add_subdirectory(src)
 
 # Compiles every po/<lang>/kurodlg.po to a .mo and installs it where KLocalizedString looks. The

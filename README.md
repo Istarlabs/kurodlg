@@ -109,6 +109,61 @@ The output does not change - the combo prints its choice like any other. A prese
 missing field, a choice the combo does not have, or a value its field cannot take (`cq=99` on a
 `1-51` field, `tenbit=yes`) exits 2 with the reason. Values may not contain a colon.
 
+#### `--file` - forms from a TOML file
+
+```bash
+kurodlg --file ~/.config/kurodlg/forms.toml --profile dolphin.audio
+```
+
+The same form as above, written down once instead of spelled out on every call. A file holds any number
+of **profiles**: a profile is a table with `[[field]]` entries, and its name is the table's dotted path.
+`--profile` may be left out when the file holds only one - fields at the top level, outside any table,
+are such a file.
+
+```toml
+[dolphin.audio]
+form  = "Encoding options"
+title = "AV1"                  # also: icon, size = "640x420"
+
+[[dolphin.audio.field]]
+name    = "preset"
+type    = "combo"
+label   = "Preset"             # optional, the name otherwise; colons are fine here
+choices = ["p4", "p5", "p6"]
+default = "p5"                 # the first choice otherwise
+
+[[dolphin.audio.field]]
+name    = "cq"
+type    = "int"
+label   = "CQ"
+default = 28
+min     = 10
+max     = 51
+
+[[dolphin.audio.field]]
+name    = "tenbit"
+type    = "check"
+label   = "10-Bit"
+default = true
+
+[[dolphin.audio.field]]
+name    = "out"
+type    = "dir"
+label   = "Target"
+default = "~/Videos"           # a leading ~/ is expanded; $VARIABLES are not
+
+[[dolphin.audio.preset]]
+field  = "preset"
+choice = "p4"
+values = { cq = 30, tenbit = false }
+```
+
+The output and the exit codes are those of `--form`. `default` takes a string, a number, `true`/`false`
+or a TOML date, whichever fits the type. A key the file does not know - a misspelt `defualt` - exits 2
+with the file and line rather than being ignored. On the command line, `--form`, `--title`, `--icon` and
+`--size` win over the profile, and `--field`/`--preset` are added after its own. With `--textbox`,
+`--file` keeps meaning the text to show.
+
 ### `--textbox` - a command's output in a window
 
 ```bash

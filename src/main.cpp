@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fieldspec.h"
+#include "formconfig.h"
 #include "formcontroller.h"
 #include "presetspec.h"
 #include "progresscontroller.h"
@@ -132,9 +133,60 @@ namespace
         return window;
     }
 
-    int runForm(QCommandLineParser& parser, const WindowOptions& options)
+    /// `--file forms.toml [--profile NAME]`: the profile's form, or an empty one without --file.
+    bool readFormConfig(const QCommandLineParser& parser, FormConfig* config)
     {
-        QList<FieldSpec> fields;
+        const QString fileName = parser.value(u"file"_s);
+
+        if (fileName.isEmpty())
+        {
+            return true;
+        }
+
+        QFile file(fileName);
+
+        if (!file.open(QIODevice::ReadOnly))
+        {
+            err() << i18n("Cannot read \"%1\": %2", fileName, file.errorString()) << Qt::endl;
+            return false;
+        }
+
+        if (QString error; !FormConfig::parse(file.readAll(), fileName, parser.value(u"profile"_s), config, &error))
+        {
+            err() << error << Qt::endl;
+            return false;
+        }
+
+        return true;
+    }
+
+    int runForm(const QCommandLineParser& parser, WindowOptions options)
+    {
+        FormConfig config;
+
+        if (!readFormConfig(parser, &config))
+        {
+            return 2;
+        }
+
+        // The command line wins over the profile; its --field and --preset come after the profile's.
+        if (options.title.isEmpty())
+        {
+            options.title = config.title;
+        }
+
+        if (options.icon.isEmpty())
+        {
+            options.icon = config.icon;
+        }
+
+        if (options.width == 0 && !config.size.isEmpty() && !readSize(config.size, &options))
+        {
+            err() << i18n("size takes WIDTHxHEIGHT, for example 640x420") << Qt::endl;
+            return 2;
+        }
+
+        QList<FieldSpec> fields = config.fields;
 
         for (const QString& spec : parser.values(u"field"_s))
         {
@@ -156,7 +208,7 @@ namespace
             return 2;
         }
 
-        QList<PresetSpec> presets;
+        QList<PresetSpec> presets = config.presets;
 
         for (const QString& spec : parser.values(u"preset"_s))
         {
@@ -179,7 +231,7 @@ namespace
         }
 
         // Declared before the engine, so it outlives the window that points at it.
-        FormController controller(parser.value(u"form"_s), fields, presets);
+        FormController controller(parser.isSet(u"form"_s) ? parser.value(u"form"_s) : config.form, fields, presets);
         QQmlEngine engine;
         QQuickWindow* window = openWindow(engine, u"FormWindow"_s, &controller, options);
 
@@ -476,7 +528,14 @@ int main(int argc, char* argv[])
               "Repeatable."),
          i18n("spec")},
         {u"textbox"_s, i18n("Show a window with the text arriving on stdin."), i18n("text")},
-        {u"file"_s, i18n("Read --textbox content from this file instead of stdin."), i18n("path")},
+        {u"file"_s,
+         i18n("With --textbox: read the text from this file instead of stdin. Otherwise: show the form a TOML "
+              "file describes."),
+         i18n("path")},
+        {u"profile"_s,
+         i18n("With --file: the profile to show, for example dolphin.audio. Needed when the file holds "
+              "several."),
+         i18n("name")},
         {u"title"_s, i18n("Window title."), i18n("text")},
         {u"header"_s, i18n("A heading shown inside the dialog, above the label."), i18n("text")},
         {u"icon"_s, i18n("Window icon, by icon theme name."), i18n("name")},
@@ -515,7 +574,7 @@ int main(int argc, char* argv[])
         return 2;
     }
 
-    if (parser.isSet(u"form"_s))
+    if (parser.isSet(u"form"_s) || (parser.isSet(u"file"_s) && !parser.isSet(u"textbox"_s)))
     {
         return runForm(parser, options);
     }
