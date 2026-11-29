@@ -1,0 +1,17 @@
+[test]
+form = "txtlb"
+title = "tit"
+
+[[test.field]]
+name = "Name"
+type = "text"
+
+[[test.field]]
+name = "Select"
+type = "combo"
+choices = ["2"]
+
+[[test.preset]]
+field = "Select"
+choice = "2"
+values = {  }

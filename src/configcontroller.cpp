@@ -101,9 +101,9 @@ namespace
     QVariantMap emptyField()
     {
         return {
-            {FormKey::Name, QString()},        {FormKey::Type, fieldTypeName(FieldType::Text)},
-            {FormKey::Label, QString()},       {FormKey::Default, QString()},
-            {FormKey::Choices, QStringList()}, {FormKey::Min, DefaultMinimum},
+            {FormKey::Name, QString()},         {FormKey::Type, fieldTypeName(FieldType::Text)},
+            {FormKey::Label, QString()},        {FormKey::Default, QString()},
+            {FormKey::Choices, QVariantList()}, {FormKey::Min, DefaultMinimum},
             {FormKey::Max, DefaultMaximum},
         };
     }
@@ -149,7 +149,8 @@ namespace
                 {FormKey::Type, fieldTypeName(spec.type)},
                 {FormKey::Label, spec.label == spec.name ? QString() : spec.label},
                 {FormKey::Default, spec.defaultValue},
-                {FormKey::Choices, spec.choices},
+                // A QVariantList, not a QStringList: paths step into lists of that type only ("0.fields.1.choices.2").
+                {FormKey::Choices, QVariant(spec.choices).toList()},
                 {FormKey::Min, spec.minimum},
                 {FormKey::Max, spec.maximum},
             });
@@ -305,7 +306,7 @@ namespace
         {
             QStringList choices;
 
-            // The window keeps the empty lines of its choices box; they are no choice.
+            // A choice row the window added and nobody filled in is no choice.
             for (const QString& choice : field.value(FormKey::Choices).toStringList())
             {
                 if (!choice.trimmed().isEmpty())
@@ -548,6 +549,10 @@ void ConfigController::append(const QString& path)
     else if (list == FormKey::Values)
     {
         entry = emptyPresetValue();
+    }
+    else if (list == FormKey::Choices)
+    {
+        entry = QString();
     }
 
     if (entry.isValid() &&

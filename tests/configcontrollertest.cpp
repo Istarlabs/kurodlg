@@ -21,6 +21,7 @@ private Q_SLOTS:
     void writingAndReadingBackKeepsEveryProfile();
     void writesTheTopLevelFirstAndEscapes();
     void editsByPath();
+    void editsComboChoicesByPath();
     void namesProfilesUniquely();
     void validationRejectsWhatTheFileCouldNotHold_data();
     void validationRejectsWhatTheFileCouldNotHold();
@@ -191,6 +192,33 @@ void ConfigControllerTest::editsByPath()
     controller.set(u"1.nonsense"_s, u"x"_s);
     controller.move(u"1.fields.0"_s, -1);
     QCOMPARE(controller.revision(), revision);
+}
+
+void ConfigControllerTest::editsComboChoicesByPath()
+{
+    const QTemporaryDir directory;
+    ConfigController controller(write(directory, u"a.toml"_s, Sample));
+    QString error;
+    QVERIFY(controller.load(&error));
+
+    const QString choices = u"1.fields.0.choices"_s;
+    QCOMPARE(controller.get(choices).toStringList(), QStringList({u"p4"_s, u"p5"_s, u"p6"_s}));
+
+    controller.append(choices);
+    controller.set(choices + u".3"_s, u"p7"_s);
+    controller.remove(choices + u".2"_s);
+    controller.append(choices);
+    QCOMPARE(controller.get(choices).toStringList(), QStringList({u"p4"_s, u"p5"_s, u"p7"_s, QString()}));
+
+    // The row nobody filled in is not written.
+    const QString text = ConfigController::toToml(controller.get(QString()).toList());
+    QVERIFY2(text.contains(u"choices = [\"p4\", \"p5\", \"p7\"]"_s), qPrintable(text));
+    QVERIFY2(ConfigController::validate(controller.get(QString()).toList(), &error), qPrintable(error));
+
+    // A choice a preset still names cannot go.
+    controller.remove(choices + u".0"_s);
+    QVERIFY(!ConfigController::validate(controller.get(QString()).toList(), &error));
+    QVERIFY2(error.contains(u"\"p4\" is not one of its choices"_s), qPrintable(error));
 }
 
 void ConfigControllerTest::namesProfilesUniquely()

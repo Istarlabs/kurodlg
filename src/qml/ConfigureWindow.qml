@@ -334,17 +334,71 @@ QQC2.ApplicationWindow {
 
                                 RowLabel {
                                     Layout.alignment: Qt.AlignRight | Qt.AlignTop
+                                    Layout.topMargin: Kirigami.Units.smallSpacing
                                     visible: fieldCard.field.type === "combo"
-                                    text: translations.i18n("Choices, one per line:")
+                                    text: translations.i18n("Choices:")
                                 }
 
-                                // Kept as typed, empty lines included, so the text does not jump while it is written;
-                                // empty choices are dropped when the file is written.
-                                QQC2.TextArea {
+                                // One row per choice. A row left empty is dropped when the file is written.
+                                ColumnLayout {
+                                    id: choiceList
+
+                                    readonly property string path: fieldCard.path + ".choices"
+
                                     Layout.fillWidth: true
                                     visible: fieldCard.field.type === "combo"
-                                    text: (fieldCard.field.choices ?? []).join("\n")
-                                    onTextChanged: if (activeFocus) fieldCard.setKey("choices", text.split("\n"))
+
+                                    Repeater {
+                                        id: choiceRows
+
+                                        model: window.count(choiceList.path)
+
+                                        delegate: RowLayout {
+                                            id: choiceRow
+
+                                            required property int index
+
+                                            QQC2.TextField {
+                                                id: choiceField
+
+                                                Layout.fillWidth: true
+                                                placeholderText: translations.i18n("Choice %1", choiceRow.index + 1)
+                                                text: (fieldCard.field.choices ?? [])[choiceRow.index] ?? ""
+                                                onTextEdited: window.controller.set(choiceList.path + "." + choiceRow.index,
+                                                                                    text)
+                                                // Enter goes on to a new choice, as in a list being typed.
+                                                onAccepted: choiceList.add()
+                                                Component.onCompleted: if (choiceList.focusLast
+                                                                           && choiceRow.index === choiceRows.count - 1) {
+                                                    choiceList.focusLast = false;
+                                                    forceActiveFocus();
+                                                }
+                                            }
+
+                                            QQC2.ToolButton {
+                                                icon.name: "list-remove"
+                                                display: QQC2.AbstractButton.IconOnly
+                                                text: translations.i18n("Remove choice")
+                                                onClicked: window.controller.remove(choiceList.path + "." + choiceRow.index)
+                                                QQC2.ToolTip.text: text
+                                                QQC2.ToolTip.visible: hovered
+                                            }
+                                        }
+                                    }
+
+                                    /// Set by add(), so the row it creates takes the keyboard.
+                                    property bool focusLast: false
+
+                                    function add(): void {
+                                        focusLast = true;
+                                        window.controller.append(path);
+                                    }
+
+                                    QQC2.Button {
+                                        icon.name: "list-add"
+                                        text: translations.i18n("Add choice")
+                                        onClicked: choiceList.add()
+                                    }
                                 }
 
                                 RowLabel {

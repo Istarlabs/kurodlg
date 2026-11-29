@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kurodlg\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:05+0100\n"
+"POT-Creation-Date: 2026-11-29 19:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,67 +17,67 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/configcontroller.cpp:389 src/qml/ConfigureWindow.qml:59
+#: src/configcontroller.cpp:390 src/qml/ConfigureWindow.qml:59
 #, kde-format
 msgid "(top level)"
 msgstr ""
 
-#: src/configcontroller.cpp:408 src/main.cpp:152 src/main.cpp:284
+#: src/configcontroller.cpp:409 src/main.cpp:152 src/main.cpp:284
 #, kde-format
 msgid "Cannot read \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:641 src/configcontroller.cpp:671
+#: src/configcontroller.cpp:646 src/configcontroller.cpp:676
 #, kde-format
 msgid "There already is a profile \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:723
+#: src/configcontroller.cpp:728
 #, kde-format
 msgid "There are two profiles named \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:733
+#: src/configcontroller.cpp:738
 #, kde-format
 msgid "Profile \"%1\" has no fields"
 msgstr ""
 
-#: src/configcontroller.cpp:745
+#: src/configcontroller.cpp:750
 #, kde-format
 msgid "Profile \"%1\": a field has no name"
 msgstr ""
 
-#: src/configcontroller.cpp:751
+#: src/configcontroller.cpp:756
 #, kde-format
 msgid "Profile \"%1\": two fields are named \"%2\""
 msgstr ""
 
-#: src/configcontroller.cpp:762
+#: src/configcontroller.cpp:767
 #, kde-format
 msgid "The edited file"
 msgstr ""
 
-#: src/configcontroller.cpp:771
+#: src/configcontroller.cpp:776
 #, kde-format
 msgid "Profile \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:799
+#: src/configcontroller.cpp:804
 #, kde-format
 msgid "Cannot keep the original as \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:810
+#: src/configcontroller.cpp:815
 #, kde-format
 msgid "Cannot write \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:842
+#: src/configcontroller.cpp:847
 #, kde-format
 msgid "Cannot write the preview file: %1"
 msgstr ""
 
-#: src/configcontroller.cpp:865
+#: src/configcontroller.cpp:870
 #, kde-format
 msgid "Cancelled: the form prints nothing and exits 1."
 msgstr ""
@@ -508,7 +508,7 @@ msgstr ""
 msgid "A profile is one form: its fields, and the presets of its combos."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:181 src/qml/ConfigureWindow.qml:615
+#: src/qml/ConfigureWindow.qml:181 src/qml/ConfigureWindow.qml:669
 #, kde-format
 msgid "New profile"
 msgstr ""
@@ -583,125 +583,140 @@ msgstr ""
 msgid "Label:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:338
+#: src/qml/ConfigureWindow.qml:339
 #, kde-format
-msgid "Choices, one per line:"
+msgid "Choices:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:352
+#: src/qml/ConfigureWindow.qml:365
+#, kde-format
+msgid "Choice %1"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:381
+#, kde-format
+msgid "Remove choice"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:399
+#, kde-format
+msgid "Add choice"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:406
 #, kde-format
 msgid "Default:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:374
+#: src/qml/ConfigureWindow.qml:428
 #, kde-format
 msgid "Minimum:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:388
+#: src/qml/ConfigureWindow.qml:442
 #, kde-format
 msgid "Maximum:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:405
+#: src/qml/ConfigureWindow.qml:459
 #, kde-format
 msgid "Ticked by default"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:442
+#: src/qml/ConfigureWindow.qml:496
 #, kde-format
 msgid "YYYY-MM-DD, empty for today"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:445
+#: src/qml/ConfigureWindow.qml:499
 #, kde-format
 msgid "~/ is your home folder"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:465
+#: src/qml/ConfigureWindow.qml:519
 #, kde-format
 msgid "Presets"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:470
+#: src/qml/ConfigureWindow.qml:524
 #, kde-format
 msgid "Add preset"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:482
+#: src/qml/ConfigureWindow.qml:536
 #, kde-format
 msgid ""
 "Picking a choice in a combo sets other fields to the values listed here."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:508
+#: src/qml/ConfigureWindow.qml:562
 #, kde-format
 msgid "Picking"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:519
+#: src/qml/ConfigureWindow.qml:573
 #, kde-format
 msgid "in"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:530
+#: src/qml/ConfigureWindow.qml:584
 #, kde-format
 msgid "sets:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:536
+#: src/qml/ConfigureWindow.qml:590
 #, kde-format
 msgid "Remove preset"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:569
+#: src/qml/ConfigureWindow.qml:623
 #, kde-format
 msgid "value, as the form prints it"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:577
+#: src/qml/ConfigureWindow.qml:631
 #, kde-format
 msgid "Remove value"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:588
+#: src/qml/ConfigureWindow.qml:642
 #, kde-format
 msgid "Add value"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:614
+#: src/qml/ConfigureWindow.qml:668
 #, kde-format
 msgid "Duplicate profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:614
+#: src/qml/ConfigureWindow.qml:668
 #, kde-format
 msgid "Rename profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:616
+#: src/qml/ConfigureWindow.qml:670
 #, kde-format
 msgid ""
 "Dots nest a profile, as in dolphin.audio; --profile takes this name. Leave "
 "it empty for the file's top level."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:643
+#: src/qml/ConfigureWindow.qml:697
 #, kde-format
 msgid "Delete profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:645
+#: src/qml/ConfigureWindow.qml:699
 #, kde-format
 msgid "Delete the profile \"%1\" with its fields and presets?"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:659
+#: src/qml/ConfigureWindow.qml:713
 #, kde-format
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:660
+#: src/qml/ConfigureWindow.qml:714
 #, kde-format
 msgid "Save the changes to %1 before closing?"
 msgstr ""

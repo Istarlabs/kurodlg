@@ -60,8 +60,8 @@ public:
     /// Replaces the node at `path`.
     Q_INVOKABLE void set(const QString& path, const QVariant& value);
 
-    /// Appends a new, empty field, preset or preset value to the list at `path` ("0.fields", "0.presets",
-    /// "0.presets.1.values"), chosen by the list's key.
+    /// Appends a new, empty field, preset, preset value or combo choice to the list at `path` ("0.fields",
+    /// "0.presets", "0.presets.1.values", "0.fields.2.choices"), chosen by the list's key.
     Q_INVOKABLE void append(const QString& path);
 
     /// Removes the list entry at `path`.
