@@ -11,6 +11,8 @@ add_executable(kurodlg
     main.cpp
     fieldspec.cpp
     fieldspec.h
+    formconfig.cpp
+    formconfig.h
     formcontroller.cpp
     formcontroller.h
     presetspec.cpp
@@ -34,6 +36,9 @@ qt_add_qml_module(kurodlg
         qml/ProgressWindow.qml
 )
 
+# The distribution's libtomlplusplus is built with exceptions and has only the throwing parse().
+kde_source_files_enable_exceptions(formconfig.cpp)
+
 target_compile_definitions(kurodlg PRIVATE KURODLG_VERSION="${PROJECT_VERSION}")
 
 target_link_libraries(kurodlg PRIVATE
@@ -50,6 +55,7 @@ target_link_libraries(kurodlg PRIVATE
     KF6::Notifications
     KF6::IconThemes
     KF6::WindowSystem
+    tomlplusplus::tomlplusplus
 )
 
 install(TARGETS kurodlg ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
