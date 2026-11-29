@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
+import org.kde.ki18n as KI18n
 import org.kde.kirigami as Kirigami
 
 import net.kurokyuu.kurodlg
@@ -21,6 +22,17 @@ QQC2.ApplicationWindow {
     readonly property string base: String(current)
     readonly property var fields: at(base + ".fields") ?? []
     property bool closeConfirmed: false
+
+    // Called by id rather than as a bare i18n(): inside a Repeater's delegate the model's data object is the
+    // context object, and it hides the KLocalizedQmlContext main() put on the root context.
+    KI18n.KI18nContext {
+        id: translations
+    }
+
+    /// The left column of a card's grid.
+    component RowLabel: QQC2.Label {
+        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+    }
 
     /// The node at `path` of the controller's tree. Reading `profiles` is what makes a binding that calls this
     /// depend on every edit.
@@ -44,10 +56,10 @@ QQC2.ApplicationWindow {
     }
 
     function profileLabel(name: string): string {
-        return name.length > 0 ? name : i18n("(top level)");
+        return name.length > 0 ? name : translations.i18n("(top level)");
     }
 
-    title: i18n("Form profiles – %1", controller.fileName)
+    title: translations.i18n("Form profiles – %1", controller.fileName)
     width: Kirigami.Units.gridUnit * 40
     height: Kirigami.Units.gridUnit * 38
     minimumWidth: Kirigami.Units.gridUnit * 28
@@ -75,27 +87,27 @@ QQC2.ApplicationWindow {
 
             QQC2.ToolButton {
                 icon.name: "list-add"
-                text: i18n("New")
+                text: translations.i18n("New")
                 onClicked: nameDialog.ask("new", "")
             }
 
             QQC2.ToolButton {
                 icon.name: "edit-copy"
-                text: i18n("Duplicate")
+                text: translations.i18n("Duplicate")
                 enabled: window.current >= 0
                 onClicked: nameDialog.ask("duplicate", window.controller.profileNames[window.current] + "-copy")
             }
 
             QQC2.ToolButton {
                 icon.name: "edit-rename"
-                text: i18n("Rename")
+                text: translations.i18n("Rename")
                 enabled: window.current >= 0
                 onClicked: nameDialog.ask("rename", window.controller.profileNames[window.current])
             }
 
             QQC2.ToolButton {
                 icon.name: "edit-delete"
-                text: i18n("Delete")
+                text: translations.i18n("Delete")
                 enabled: window.current >= 0
                 onClicked: deleteDialog.open()
             }
@@ -104,14 +116,14 @@ QQC2.ApplicationWindow {
 
             QQC2.ToolButton {
                 icon.name: "document-preview"
-                text: i18n("Preview")
+                text: translations.i18n("Preview")
                 enabled: window.current >= 0
                 onClicked: window.controller.preview(window.current)
             }
 
             QQC2.ToolButton {
                 icon.name: "document-save"
-                text: i18n("Save")
+                text: translations.i18n("Save")
                 enabled: window.controller.modified
                 onClicked: window.controller.save()
             }
@@ -127,7 +139,7 @@ QQC2.ApplicationWindow {
             position: Kirigami.InlineMessage.Position.Header
             type: Kirigami.MessageType.Warning
             visible: window.controller.hasComments
-            text: i18n("This file has comments. Saving rewrites it without them; the original is kept as %1.bak.",
+            text: translations.i18n("This file has comments. Saving rewrites it without them; the original is kept as %1.bak.",
                        window.controller.fileName)
         }
 
@@ -146,7 +158,7 @@ QQC2.ApplicationWindow {
             position: Kirigami.InlineMessage.Position.Header
             type: Kirigami.MessageType.Information
             showCloseButton: true
-            text: i18n("The preview printed:\n%1", window.controller.previewOutput)
+            text: translations.i18n("The preview printed:\n%1", window.controller.previewOutput)
 
             Connections {
                 target: window.controller
@@ -162,11 +174,11 @@ QQC2.ApplicationWindow {
             Layout.fillHeight: true
             visible: window.current < 0
             icon.name: "document-new"
-            text: i18n("No profiles yet")
-            explanation: i18n("A profile is one form: its fields, and the presets of its combos.")
+            text: translations.i18n("No profiles yet")
+            explanation: translations.i18n("A profile is one form: its fields, and the presets of its combos.")
             helpfulAction: Kirigami.Action {
                 icon.name: "list-add"
-                text: i18n("New profile")
+                text: translations.i18n("New profile")
                 onTriggered: nameDialog.ask("new", "")
             }
         }
@@ -188,10 +200,10 @@ QQC2.ApplicationWindow {
 
                     Repeater {
                         model: [
-                            { key: "form", label: i18n("Text above the fields:"), hint: "" },
-                            { key: "title", label: i18n("Window title:"), hint: "" },
-                            { key: "icon", label: i18n("Icon:"), hint: "video-x-generic" },
-                            { key: "size", label: i18n("Size:"), hint: "640x420" },
+                            { key: "form", label: translations.i18n("Text above the fields:"), hint: "" },
+                            { key: "title", label: translations.i18n("Window title:"), hint: "" },
+                            { key: "icon", label: translations.i18n("Icon:"), hint: "video-x-generic" },
+                            { key: "size", label: translations.i18n("Size:"), hint: "640x420" },
                         ]
 
                         delegate: QQC2.TextField {
@@ -212,12 +224,12 @@ QQC2.ApplicationWindow {
                     Kirigami.Heading {
                         Layout.fillWidth: true
                         level: 2
-                        text: i18n("Fields")
+                        text: translations.i18n("Fields")
                     }
 
                     QQC2.Button {
                         icon.name: "list-add"
-                        text: i18n("Add field")
+                        text: translations.i18n("Add field")
                         onClicked: window.controller.append(window.base + ".fields")
                     }
                 }
@@ -246,13 +258,13 @@ QQC2.ApplicationWindow {
                                 Kirigami.Heading {
                                     Layout.fillWidth: true
                                     level: 4
-                                    text: fieldCard.field.name || i18n("New field")
+                                    text: fieldCard.field.name || translations.i18n("New field")
                                 }
 
                                 QQC2.ToolButton {
                                     icon.name: "go-up"
                                     display: QQC2.AbstractButton.IconOnly
-                                    text: i18n("Move up")
+                                    text: translations.i18n("Move up")
                                     enabled: fieldCard.index > 0
                                     onClicked: window.controller.move(fieldCard.path, -1)
                                     QQC2.ToolTip.text: text
@@ -262,7 +274,7 @@ QQC2.ApplicationWindow {
                                 QQC2.ToolButton {
                                     icon.name: "go-down"
                                     display: QQC2.AbstractButton.IconOnly
-                                    text: i18n("Move down")
+                                    text: translations.i18n("Move down")
                                     enabled: fieldCard.index < window.fields.length - 1
                                     onClicked: window.controller.move(fieldCard.path, 1)
                                     QQC2.ToolTip.text: text
@@ -272,49 +284,75 @@ QQC2.ApplicationWindow {
                                 QQC2.ToolButton {
                                     icon.name: "edit-delete"
                                     display: QQC2.AbstractButton.IconOnly
-                                    text: i18n("Remove field")
+                                    text: translations.i18n("Remove field")
                                     onClicked: window.controller.remove(fieldCard.path)
                                     QQC2.ToolTip.text: text
                                     QQC2.ToolTip.visible: hovered
                                 }
                             }
 
-                            Kirigami.FormLayout {
+                            // A grid with its own labels rather than a Kirigami.FormLayout: the form layout reads
+                            // FormData.label while a delegate is still being built, before the names in this file
+                            // resolve, and a label computed then stays empty.
+                            GridLayout {
                                 Layout.fillWidth: true
+                                Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+                                columns: 2
+                                columnSpacing: Kirigami.Units.largeSpacing
+
+                                RowLabel {
+                                    text: translations.i18n("Name:")
+                                }
 
                                 QQC2.TextField {
-                                    Kirigami.FormData.label: i18n("Name:")
-                                    placeholderText: i18n("what the value is printed under")
+                                    Layout.fillWidth: true
+                                    placeholderText: translations.i18n("what the value is printed under")
                                     text: fieldCard.field.name ?? ""
                                     onTextEdited: fieldCard.setKey("name", text)
                                 }
 
+                                RowLabel {
+                                    text: translations.i18n("Type:")
+                                }
+
                                 QQC2.ComboBox {
-                                    Kirigami.FormData.label: i18n("Type:")
                                     model: window.typeNames
                                     currentIndex: window.typeNames.indexOf(fieldCard.field.type)
                                     onActivated: index => fieldCard.setKey("type", window.typeNames[index])
                                 }
 
+                                RowLabel {
+                                    text: translations.i18n("Label:")
+                                }
+
                                 QQC2.TextField {
-                                    Kirigami.FormData.label: i18n("Label:")
+                                    Layout.fillWidth: true
                                     placeholderText: fieldCard.field.name ?? ""
                                     text: fieldCard.field.label ?? ""
                                     onTextEdited: fieldCard.setKey("label", text)
                                 }
 
+                                RowLabel {
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignTop
+                                    visible: fieldCard.field.type === "combo"
+                                    text: translations.i18n("Choices, one per line:")
+                                }
+
                                 // Kept as typed, empty lines included, so the text does not jump while it is written;
                                 // empty choices are dropped when the file is written.
                                 QQC2.TextArea {
-                                    Kirigami.FormData.label: i18n("Choices, one per line:")
                                     Layout.fillWidth: true
                                     visible: fieldCard.field.type === "combo"
                                     text: (fieldCard.field.choices ?? []).join("\n")
                                     onTextChanged: if (activeFocus) fieldCard.setKey("choices", text.split("\n"))
                                 }
 
+                                RowLabel {
+                                    // A checkbox carries its own text.
+                                    text: fieldCard.field.type === "check" ? "" : translations.i18n("Default:")
+                                }
+
                                 Loader {
-                                    Kirigami.FormData.label: fieldCard.field.type === "check" ? "" : i18n("Default:")
                                     Layout.fillWidth: true
 
                                     sourceComponent: {
@@ -331,8 +369,12 @@ QQC2.ApplicationWindow {
                                     }
                                 }
 
+                                RowLabel {
+                                    visible: fieldCard.field.type === "int"
+                                    text: translations.i18n("Minimum:")
+                                }
+
                                 QQC2.SpinBox {
-                                    Kirigami.FormData.label: i18n("Minimum:")
                                     visible: fieldCard.field.type === "int"
                                     editable: true
                                     from: -999999
@@ -341,8 +383,12 @@ QQC2.ApplicationWindow {
                                     onValueModified: fieldCard.setKey("min", value)
                                 }
 
+                                RowLabel {
+                                    visible: fieldCard.field.type === "int"
+                                    text: translations.i18n("Maximum:")
+                                }
+
                                 QQC2.SpinBox {
-                                    Kirigami.FormData.label: i18n("Maximum:")
                                     visible: fieldCard.field.type === "int"
                                     editable: true
                                     from: -999999
@@ -356,7 +402,7 @@ QQC2.ApplicationWindow {
                                 id: defaultCheck
 
                                 QQC2.CheckBox {
-                                    text: i18n("Ticked by default")
+                                    text: translations.i18n("Ticked by default")
                                     checked: ["on", "true", "1"].includes(fieldCard.field.default)
                                     onToggled: fieldCard.setKey("default", checked ? "on" : "off")
                                 }
@@ -393,10 +439,10 @@ QQC2.ApplicationWindow {
                                     placeholderText: {
                                         switch (fieldCard.field.type) {
                                         case "date":
-                                            return i18n("YYYY-MM-DD, empty for today");
+                                            return translations.i18n("YYYY-MM-DD, empty for today");
                                         case "file":
                                         case "dir":
-                                            return i18n("~/ is your home folder");
+                                            return translations.i18n("~/ is your home folder");
                                         }
 
                                         return "";
@@ -416,12 +462,12 @@ QQC2.ApplicationWindow {
                     Kirigami.Heading {
                         Layout.fillWidth: true
                         level: 2
-                        text: i18n("Presets")
+                        text: translations.i18n("Presets")
                     }
 
                     QQC2.Button {
                         icon.name: "list-add"
-                        text: i18n("Add preset")
+                        text: translations.i18n("Add preset")
                         enabled: window.fields.some(field => field.type === "combo")
                         onClicked: window.controller.append(window.base + ".presets")
                     }
@@ -433,7 +479,7 @@ QQC2.ApplicationWindow {
                     Layout.rightMargin: Kirigami.Units.largeSpacing
                     wrapMode: Text.Wrap
                     opacity: 0.7
-                    text: i18n("Picking a choice in a combo sets other fields to the values listed here.")
+                    text: translations.i18n("Picking a choice in a combo sets other fields to the values listed here.")
                 }
 
                 Repeater {
@@ -459,7 +505,7 @@ QQC2.ApplicationWindow {
                         contentItem: ColumnLayout {
                             RowLayout {
                                 QQC2.Label {
-                                    text: i18n("Picking")
+                                    text: translations.i18n("Picking")
                                 }
 
                                 QQC2.ComboBox {
@@ -470,7 +516,7 @@ QQC2.ApplicationWindow {
                                 }
 
                                 QQC2.Label {
-                                    text: i18n("in")
+                                    text: translations.i18n("in")
                                 }
 
                                 QQC2.ComboBox {
@@ -481,13 +527,13 @@ QQC2.ApplicationWindow {
 
                                 QQC2.Label {
                                     Layout.fillWidth: true
-                                    text: i18n("sets:")
+                                    text: translations.i18n("sets:")
                                 }
 
                                 QQC2.ToolButton {
                                     icon.name: "edit-delete"
                                     display: QQC2.AbstractButton.IconOnly
-                                    text: i18n("Remove preset")
+                                    text: translations.i18n("Remove preset")
                                     onClicked: window.controller.remove(presetCard.path)
                                     QQC2.ToolTip.text: text
                                     QQC2.ToolTip.visible: hovered
@@ -520,7 +566,7 @@ QQC2.ApplicationWindow {
 
                                     QQC2.TextField {
                                         Layout.fillWidth: true
-                                        placeholderText: i18n("value, as the form prints it")
+                                        placeholderText: translations.i18n("value, as the form prints it")
                                         text: valueRow.assignment.value ?? ""
                                         onTextEdited: window.controller.set(valueRow.path + ".value", text)
                                     }
@@ -528,7 +574,7 @@ QQC2.ApplicationWindow {
                                     QQC2.ToolButton {
                                         icon.name: "list-remove"
                                         display: QQC2.AbstractButton.IconOnly
-                                        text: i18n("Remove value")
+                                        text: translations.i18n("Remove value")
                                         onClicked: window.controller.remove(valueRow.path)
                                         QQC2.ToolTip.text: text
                                         QQC2.ToolTip.visible: hovered
@@ -539,7 +585,7 @@ QQC2.ApplicationWindow {
                             QQC2.Button {
                                 Layout.leftMargin: Kirigami.Units.gridUnit
                                 icon.name: "list-add"
-                                text: i18n("Add value")
+                                text: translations.i18n("Add value")
                                 onClicked: window.controller.append(presetCard.path + ".values")
                             }
                         }
@@ -565,9 +611,9 @@ QQC2.ApplicationWindow {
             nameField.forceActiveFocus();
         }
 
-        title: mode === "rename" ? i18n("Rename profile") : mode === "duplicate" ? i18n("Duplicate profile")
-                                                                                 : i18n("New profile")
-        subtitle: i18n("Dots nest a profile, as in dolphin.audio; --profile takes this name. Leave it empty for the file's top level.")
+        title: mode === "rename" ? translations.i18n("Rename profile") : mode === "duplicate" ? translations.i18n("Duplicate profile")
+                                                                                 : translations.i18n("New profile")
+        subtitle: translations.i18n("Dots nest a profile, as in dolphin.audio; --profile takes this name. Leave it empty for the file's top level.")
         standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
 
         onAccepted: {
@@ -594,9 +640,9 @@ QQC2.ApplicationWindow {
     Kirigami.PromptDialog {
         id: deleteDialog
 
-        title: i18n("Delete profile")
+        title: translations.i18n("Delete profile")
         subtitle: window.current >= 0
-                  ? i18n("Delete the profile \"%1\" with its fields and presets?",
+                  ? translations.i18n("Delete the profile \"%1\" with its fields and presets?",
                          window.profileLabel(window.controller.profileNames[window.current] ?? ""))
                   : ""
         standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.No
@@ -610,8 +656,8 @@ QQC2.ApplicationWindow {
     Kirigami.PromptDialog {
         id: unsavedDialog
 
-        title: i18n("Unsaved changes")
-        subtitle: i18n("Save the changes to %1 before closing?", window.controller.fileName)
+        title: translations.i18n("Unsaved changes")
+        subtitle: translations.i18n("Save the changes to %1 before closing?", window.controller.fileName)
         standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Discard | Kirigami.Dialog.Cancel
 
         onAccepted: {
