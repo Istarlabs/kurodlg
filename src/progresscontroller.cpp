@@ -3,12 +3,11 @@
 
 #include "progresscontroller.h"
 
+#include <istar/kirigami/taskprogress.h>
+
 #include <QClipboard>
 #include <QCoreApplication>
-#include <QDBusConnection>
-#include <QDBusMessage>
 #include <QGuiApplication>
-#include <QVariantMap>
 
 using namespace Qt::StringLiterals;
 
@@ -17,12 +16,6 @@ namespace
     /// An encode writes a line per second for hours; without a cap the window would hold the whole
     /// ffmpeg log in memory for output nobody scrolls back to.
     constexpr int MaximumDetailLines = 5000;
-
-    /// Where the panel expects the progress of a task to be announced. It is a Canonical interface in
-    /// a KDE panel because that is what applications already emitted: org.kde.plasma.taskmanager holds
-    /// `com.canonical.Unity` on the session bus and listens for this signal, from any object path.
-    constexpr auto UnityInterface = "com.canonical.Unity.LauncherEntry"_L1;
-    constexpr auto UnityPath = "/net/kurokyuu/kurodlg"_L1;
 
     constexpr int ProgressWidth = 520;
     constexpr int ProgressHeight = 160;
@@ -243,40 +236,19 @@ void ProgressController::resizeWindow(const int width, const int height)
 /// it on its icon - the file manager that started the job, say - passes that entry instead.
 void ProgressController::setLauncher(const QString& desktopEntry)
 {
-    if (desktopEntry.isEmpty())
-    {
-        m_launcherUri.clear();
-
-        return;
-    }
-
-    QString name = desktopEntry;
-
-    if (name.endsWith(".desktop"_L1))
-    {
-        name.chop(8);
-    }
-
-    m_launcherUri = u"application://%1.desktop"_s.arg(name);
+    m_launcher = desktopEntry;
 }
 
 /// The panel matches this to a task through its desktop entry, so a program without an installed
 /// .desktop file has nothing for the bar to be drawn on, however correct the signal is.
 void ProgressController::publishTaskProgress(const bool visible)
 {
-    if (m_launcherUri.isEmpty() || m_maximum <= 0)
+    if (m_launcher.isEmpty() || m_maximum <= 0)
     {
         return;
     }
 
-    QDBusMessage signal = QDBusMessage::createSignal(UnityPath, UnityInterface, u"Update"_s);
-    const QVariantMap properties{
-        {u"progress"_s, static_cast<double>(m_value) / m_maximum},
-        {u"progress-visible"_s, visible},
-    };
-
-    signal << m_launcherUri << properties;
-    QDBusConnection::sessionBus().send(signal);
+    Istar::Kirigami::publishTaskProgress(m_launcher, static_cast<double>(m_value) / m_maximum, visible);
 }
 
 QString ProgressController::output() const
