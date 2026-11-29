@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Pascal Klose
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "fieldspec.h"
+#include "form/fieldspec.h"
 
 #include <KLocalizedString>
 
 #include <QTest>
 
 using namespace Qt::StringLiterals;
+using namespace Kurodlg::Form;
 
 class FieldSpecTest : public QObject
 {

@@ -8,7 +8,7 @@
 
 /// The command line's option names, each spelt once: main() declares and reads them, and the
 /// `--configure` preview starts another kurodlg with them.
-namespace Option
+namespace Kurodlg::Option
 {
     using namespace Qt::StringLiterals;
 
@@ -36,4 +36,4 @@ namespace Option
     {
         return u"--"_s + name;
     }
-} // namespace Option
+} // namespace Kurodlg::Option

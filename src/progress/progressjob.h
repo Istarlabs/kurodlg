@@ -5,28 +5,31 @@
 
 #include <KJob>
 
-class ProgressController;
-
-/// `--progress --job`: the progress as a Plasma job notification instead of a window, the way Dolphin shows a copy.
-///
-/// It only mirrors the controller, so the D-Bus interface stays the one a window would have; a caller adds
-/// `--job` and changes nothing else. Cancelling from the notification is the window's Cancel button.
-class ProgressJob : public KJob
+namespace Kurodlg::Progress
 {
-    Q_OBJECT
+    class ProgressController;
 
-public:
-    explicit ProgressJob(ProgressController* controller, QObject* parent = nullptr);
+    /// `--progress --job`: the progress as a Plasma job notification instead of a window, the way Dolphin shows a copy.
+    ///
+    /// It only mirrors the controller, so the D-Bus interface stays the one a window would have; a caller adds
+    /// `--job` and changes nothing else. Cancelling from the notification is the window's Cancel button.
+    class ProgressJob : public KJob
+    {
+        Q_OBJECT
 
-    void start() override;
+    public:
+        explicit ProgressJob(ProgressController* controller, QObject* parent = nullptr);
 
-protected:
-    bool doKill() override;
+        void start() override;
 
-private:
-    void updateAmounts();
-    void updateDescription();
-    void finish(bool succeeded);
+    protected:
+        bool doKill() override;
 
-    ProgressController* m_controller;
-};
+    private:
+        void updateAmounts();
+        void updateDescription();
+        void finish(bool succeeded);
+
+        ProgressController* m_controller;
+    };
+} // namespace Kurodlg::Progress
