@@ -9,7 +9,7 @@
 
 /// The keys of a `--file forms.toml`, shared by the reader (formconfig.cpp) and the writer (configcontroller.cpp)
 /// so the two cannot drift apart. The window's tree uses the same keys, except for its two lists.
-namespace FormKey
+namespace Kurodlg::Form::Key
 {
     using namespace Qt::StringLiterals;
 
@@ -47,4 +47,4 @@ namespace FormKey
     {
         return {key.data(), static_cast<std::size_t>(key.size())};
     }
-} // namespace FormKey
+} // namespace Kurodlg::Form::Key

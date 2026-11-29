@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kurodlg\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:14+0100\n"
+"POT-Creation-Date: 2026-11-29 19:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,248 +17,280 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/configcontroller.cpp:390 src/qml/ConfigureWindow.qml:59
-#, kde-format
-msgid "(top level)"
-msgstr ""
-
-#: src/configcontroller.cpp:409 src/main.cpp:152 src/main.cpp:284
+#: src/app/formmode.cpp:41 src/app/textviewmode.cpp:38
+#: src/configure/configcontroller.cpp:416
 #, kde-format
 msgid "Cannot read \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:646 src/configcontroller.cpp:676
+#: src/app/formmode.cpp:78
+#, kde-format
+msgid "size takes WIDTHxHEIGHT, for example 640x420"
+msgstr ""
+
+#: src/app/formmode.cpp:100
+#, kde-format
+msgid "--form needs at least one --field NAME:TYPE:Label[:Default[:Extra]]"
+msgstr ""
+
+#: src/app/formmode.cpp:167
+#, kde-format
+msgid "--configure needs the file to edit: --file PATH"
+msgstr ""
+
+#: src/app/passivepopupmode.cpp:27
+#, kde-format
+msgid "--passivepopup takes its timeout in seconds, for example 5"
+msgstr ""
+
+#: src/app/progressmode.cpp:71
+#, kde-format
+msgid "Cannot register \"%1\" on the session bus"
+msgstr ""
+
+#: src/app/progressmode.cpp:128
+#, kde-format
+msgid "Cannot start the progress dialog"
+msgstr ""
+
+#: src/app/progressmode.cpp:151
+#, kde-format
+msgid "The progress dialog did not come up on the session bus"
+msgstr ""
+
+#: src/app/window.cpp:59
+#, kde-format
+msgid "Cannot load the %1 window: %2"
+msgstr ""
+
+#: src/configure/configcontroller.cpp:396 src/qml/ConfigureWindow.qml:59
+#, kde-format
+msgid "(top level)"
+msgstr ""
+
+#: src/configure/configcontroller.cpp:653
+#: src/configure/configcontroller.cpp:683
 #, kde-format
 msgid "There already is a profile \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:728
+#: src/configure/configcontroller.cpp:735
 #, kde-format
 msgid "There are two profiles named \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:738
+#: src/configure/configcontroller.cpp:745
 #, kde-format
 msgid "Profile \"%1\" has no fields"
 msgstr ""
 
-#: src/configcontroller.cpp:750
+#: src/configure/configcontroller.cpp:757
 #, kde-format
 msgid "Profile \"%1\": a field has no name"
 msgstr ""
 
-#: src/configcontroller.cpp:756
+#: src/configure/configcontroller.cpp:763
 #, kde-format
 msgid "Profile \"%1\": two fields are named \"%2\""
 msgstr ""
 
-#: src/configcontroller.cpp:767
+#: src/configure/configcontroller.cpp:774
 #, kde-format
 msgid "The edited file"
 msgstr ""
 
-#: src/configcontroller.cpp:776
+#: src/configure/configcontroller.cpp:783
 #, kde-format
 msgid "Profile \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:804
+#: src/configure/configcontroller.cpp:811
 #, kde-format
 msgid "Cannot keep the original as \"%1\""
 msgstr ""
 
-#: src/configcontroller.cpp:815
+#: src/configure/configcontroller.cpp:822
 #, kde-format
 msgid "Cannot write \"%1\": %2"
 msgstr ""
 
-#: src/configcontroller.cpp:847
+#: src/configure/configcontroller.cpp:854
 #, kde-format
 msgid "Cannot write the preview file: %1"
 msgstr ""
 
-#: src/configcontroller.cpp:870
+#: src/configure/configcontroller.cpp:877
 #, kde-format
 msgid "Cancelled: the form prints nothing and exits 1."
 msgstr ""
 
-#: src/fieldspec.cpp:117
+#: src/form/fieldspec.cpp:119
 #, kde-format
 msgid "Field \"%1\": expected NAME:TYPE:Label[:Default[:Extra]]"
 msgstr ""
 
-#: src/fieldspec.cpp:126
+#: src/form/fieldspec.cpp:128
 #, kde-format
 msgid ""
 "Field \"%1\": unknown type \"%2\". Known: text, pass, int, check, combo, "
 "file, dir, date"
 msgstr ""
 
-#: src/fieldspec.cpp:133
+#: src/form/fieldspec.cpp:135
 #, kde-format
 msgid ""
 "Field \"%1\": the name may not be empty, it is what the value is printed "
 "under"
 msgstr ""
 
-#: src/fieldspec.cpp:151
+#: src/form/fieldspec.cpp:153
 #, kde-format
 msgid "Field \"%1\": a combo needs its choices as Default, separated by \"|\""
 msgstr ""
 
-#: src/fieldspec.cpp:181
+#: src/form/fieldspec.cpp:183
 #, kde-format
 msgid "Field \"%1\": the range must read MIN-MAX, for example 10-51"
 msgstr ""
 
-#: src/formconfig.cpp:82 src/formconfig.cpp:395
+#: src/form/formconfig.cpp:84 src/form/formconfig.cpp:393
 #, kde-format
 msgid "%1, line %2: %3"
 msgstr ""
 
-#: src/formconfig.cpp:98
+#: src/form/formconfig.cpp:100
 #, kde-format
 msgid "unknown key \"%1\""
 msgstr ""
 
-#: src/formconfig.cpp:116
+#: src/form/formconfig.cpp:118
 #, kde-format
 msgid "\"%1\" must be a string"
 msgstr ""
 
-#: src/formconfig.cpp:135
+#: src/form/formconfig.cpp:137
 #, kde-format
 msgid "\"%1\" must be a whole number"
 msgstr ""
 
-#: src/formconfig.cpp:148
+#: src/form/formconfig.cpp:150
 #, kde-format
 msgid "a field must be a table"
 msgstr ""
 
-#: src/formconfig.cpp:168
+#: src/form/formconfig.cpp:169
 #, kde-format
 msgid "a field needs a name, it is what the value is printed under"
 msgstr ""
 
-#: src/formconfig.cpp:176
+#: src/form/formconfig.cpp:177
 #, kde-format
 msgid ""
 "field \"%1\": unknown type \"%2\". Known: text, pass, int, check, combo, "
 "file, dir, date"
 msgstr ""
 
-#: src/formconfig.cpp:192
+#: src/form/formconfig.cpp:193
 #, kde-format
 msgid "field \"%1\": the default must be a single value"
 msgstr ""
 
-#: src/formconfig.cpp:211
+#: src/form/formconfig.cpp:212
 #, kde-format
 msgid "field \"%1\": a combo needs a list of choices"
 msgstr ""
 
-#: src/formconfig.cpp:220
+#: src/form/formconfig.cpp:221
 #, kde-format
 msgid "field \"%1\": a choice must be a single value"
 msgstr ""
 
-#: src/formconfig.cpp:233
+#: src/form/formconfig.cpp:234
 #, kde-format
 msgid "field \"%1\": the default \"%2\" is not one of the choices"
 msgstr ""
 
-#: src/formconfig.cpp:257
+#: src/form/formconfig.cpp:257
 #, kde-format
 msgid "field \"%1\": min is larger than max"
 msgstr ""
 
-#: src/formconfig.cpp:289
+#: src/form/formconfig.cpp:289
 #, kde-format
 msgid "a preset must be a table"
 msgstr ""
 
-#: src/formconfig.cpp:303
+#: src/form/formconfig.cpp:303
 #, kde-format
 msgid "a preset needs field, choice and values = { NAME = VALUE, ... }"
 msgstr ""
 
-#: src/formconfig.cpp:314
+#: src/form/formconfig.cpp:314
 #, kde-format
 msgid "preset \"%1\": \"%2\" must be a single value"
 msgstr ""
 
-#: src/formconfig.cpp:340
+#: src/form/formconfig.cpp:338
 #, kde-format
 msgid "\"field\" must be a list of tables, [[field]]"
 msgstr ""
 
-#: src/formconfig.cpp:359
+#: src/form/formconfig.cpp:357
 #, kde-format
 msgid "\"preset\" must be a list of tables, [[preset]]"
 msgstr ""
 
-#: src/formconfig.cpp:438
+#: src/form/formconfig.cpp:436
 #, kde-format
 msgid "%1 holds no form: a profile is a table with [[field]] entries"
 msgstr ""
 
-#: src/formconfig.cpp:444
+#: src/form/formconfig.cpp:442
 #, kde-format
 msgid "%1 holds several profiles, pick one with --profile: %2"
 msgstr ""
 
-#: src/formconfig.cpp:454
+#: src/form/formconfig.cpp:452
 #, kde-format
 msgid "%1 has no profile \"%2\". It has: %3"
 msgstr ""
 
-#: src/main.cpp:123
+#: src/form/presetspec.cpp:23
 #, kde-format
-msgid "Cannot load the %1 window: %2"
+msgid "Preset \"%1\": expected FIELD:CHOICE:NAME=VALUE[:NAME=VALUE...]"
 msgstr ""
 
-#: src/main.cpp:187
+#: src/form/presetspec.cpp:35
 #, kde-format
-msgid "size takes WIDTHxHEIGHT, for example 640x420"
+msgid "Preset \"%1\": \"%2\" is not NAME=VALUE"
 msgstr ""
 
-#: src/main.cpp:209
+#: src/form/presetspec.cpp:97
 #, kde-format
-msgid "--form needs at least one --field NAME:TYPE:Label[:Default[:Extra]]"
+msgid "Preset for \"%1\": there is no combo field of that name"
 msgstr ""
 
-#: src/main.cpp:355
+#: src/form/presetspec.cpp:103
 #, kde-format
-msgid "Cannot register \"%1\" on the session bus"
+msgid "Preset for \"%1\": \"%2\" is not one of its choices"
 msgstr ""
 
-#: src/main.cpp:395
+#: src/form/presetspec.cpp:113
 #, kde-format
-msgid "--configure needs the file to edit: --file PATH"
+msgid "Preset \"%1\": there is no other field named \"%2\""
 msgstr ""
 
-#: src/main.cpp:458
+#: src/form/presetspec.cpp:121
 #, kde-format
-msgid "--passivepopup takes its timeout in seconds, for example 5"
+msgid "Preset \"%1\": \"%2\" cannot take \"%3\""
 msgstr ""
 
-#: src/main.cpp:502
-#, kde-format
-msgid "Cannot start the progress dialog"
-msgstr ""
-
-#: src/main.cpp:525
-#, kde-format
-msgid "The progress dialog did not come up on the session bus"
-msgstr ""
-
-#: src/main.cpp:545
+#: src/main.cpp:37
 #, kde-format
 msgid "kurodlg"
 msgstr ""
 
-#: src/main.cpp:546
+#: src/main.cpp:39
 #, kde-format
 msgid ""
 "Dialogs for shell scripts and service menus: a progress window with a "
@@ -266,182 +298,147 @@ msgid ""
 "and notifications."
 msgstr ""
 
-#: src/main.cpp:548
+#: src/main.cpp:43
 #, kde-format
 msgid "© 2026 Pascal Klose"
 msgstr ""
 
-#: src/main.cpp:550
-#, kde-format
-msgid "Pascal Klose"
-msgstr ""
-
-#: src/main.cpp:566
+#: src/main.cpp:60
 #, kde-format
 msgid ""
 "Show a progress window and print \"<service> <path>\" to drive it over D-Bus."
 msgstr ""
 
-#: src/main.cpp:567 src/main.cpp:568 src/main.cpp:574 src/main.cpp:584
-#: src/main.cpp:585 src/main.cpp:594
+#: src/main.cpp:61 src/main.cpp:62 src/main.cpp:68 src/main.cpp:78
+#: src/main.cpp:79 src/main.cpp:88
 #, kde-format
 msgid "text"
 msgstr ""
 
-#: src/main.cpp:568
+#: src/main.cpp:62
 #, kde-format
 msgid "Show a form built from the --field arguments."
 msgstr ""
 
-#: src/main.cpp:569
+#: src/main.cpp:63
 #, kde-format
 msgid "A form field, NAME:TYPE:Label[:Default[:Extra]]. Repeatable."
 msgstr ""
 
-#: src/main.cpp:569 src/main.cpp:573
+#: src/main.cpp:63 src/main.cpp:67
 #, kde-format
 msgid "spec"
 msgstr ""
 
-#: src/main.cpp:571
+#: src/main.cpp:65
 #, kde-format
 msgid ""
 "Picking CHOICE in the combo FIELD sets the named fields, "
 "FIELD:CHOICE:NAME=VALUE[:NAME=VALUE...]. Repeatable."
 msgstr ""
 
-#: src/main.cpp:574
+#: src/main.cpp:68
 #, kde-format
 msgid "Show a window with the text arriving on stdin."
 msgstr ""
 
-#: src/main.cpp:576
+#: src/main.cpp:70
 #, kde-format
 msgid ""
 "With --textbox: read the text from this file instead of stdin. Otherwise: "
 "show the form a TOML file describes."
 msgstr ""
 
-#: src/main.cpp:578
+#: src/main.cpp:72
 #, kde-format
 msgid "path"
 msgstr ""
 
-#: src/main.cpp:580
+#: src/main.cpp:74
 #, kde-format
 msgid ""
 "With --file: the profile to show, for example dolphin.audio. Needed when the "
 "file holds several."
 msgstr ""
 
-#: src/main.cpp:582 src/main.cpp:586 src/main.cpp:590
+#: src/main.cpp:76 src/main.cpp:80 src/main.cpp:84
 #, kde-format
 msgid "name"
 msgstr ""
 
-#: src/main.cpp:583
+#: src/main.cpp:77
 #, kde-format
 msgid ""
 "With --file: edit the file's profiles in a window. The file need not exist "
 "yet."
 msgstr ""
 
-#: src/main.cpp:584
+#: src/main.cpp:78
 #, kde-format
 msgid "Window title."
 msgstr ""
 
-#: src/main.cpp:585
+#: src/main.cpp:79
 #, kde-format
 msgid "A heading shown inside the dialog, above the label."
 msgstr ""
 
-#: src/main.cpp:586
+#: src/main.cpp:80
 #, kde-format
 msgid "Window icon, by icon theme name."
 msgstr ""
 
-#: src/main.cpp:587
+#: src/main.cpp:81
 #, kde-format
 msgid "Window size, for example 640x420."
 msgstr ""
 
-#: src/main.cpp:587
+#: src/main.cpp:81
 #, kde-format
 msgid "WxH"
 msgstr ""
 
-#: src/main.cpp:588
+#: src/main.cpp:82
 #, kde-format
 msgid "Start with the details area expanded."
 msgstr ""
 
-#: src/main.cpp:589
+#: src/main.cpp:83
 #, kde-format
 msgid ""
 "Show the progress on this desktop entry's task icon instead of kurodlg's."
 msgstr ""
 
-#: src/main.cpp:591
+#: src/main.cpp:85
 #, kde-format
 msgid ""
 "Show the About page: version, authors, licence and where to report bugs."
 msgstr ""
 
-#: src/main.cpp:592
+#: src/main.cpp:86
 #, kde-format
 msgid ""
 "With --progress: no window, show the progress as a Plasma job notification "
 "instead."
 msgstr ""
 
-#: src/main.cpp:594
+#: src/main.cpp:88
 #, kde-format
 msgid ""
 "Show a notification with this text; an optional TIMEOUT in seconds closes it "
 "earlier."
 msgstr ""
 
-#: src/main.cpp:604
+#: src/main.cpp:98
 #, kde-format
 msgid ""
 "With --progress: the steps the bar counts to, default 100. With --"
 "passivepopup: the timeout."
 msgstr ""
 
-#: src/main.cpp:618
+#: src/main.cpp:112
 #, kde-format
 msgid "--size takes WIDTHxHEIGHT, for example 640x420"
-msgstr ""
-
-#: src/presetspec.cpp:21
-#, kde-format
-msgid "Preset \"%1\": expected FIELD:CHOICE:NAME=VALUE[:NAME=VALUE...]"
-msgstr ""
-
-#: src/presetspec.cpp:33
-#, kde-format
-msgid "Preset \"%1\": \"%2\" is not NAME=VALUE"
-msgstr ""
-
-#: src/presetspec.cpp:93
-#, kde-format
-msgid "Preset for \"%1\": there is no combo field of that name"
-msgstr ""
-
-#: src/presetspec.cpp:99
-#, kde-format
-msgid "Preset for \"%1\": \"%2\" is not one of its choices"
-msgstr ""
-
-#: src/presetspec.cpp:109
-#, kde-format
-msgid "Preset \"%1\": there is no other field named \"%2\""
-msgstr ""
-
-#: src/presetspec.cpp:117
-#, kde-format
-msgid "Preset \"%1\": \"%2\" cannot take \"%3\""
 msgstr ""
 
 #: src/qml/AboutWindow.qml:12

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Pascal Klose
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "configcontroller.h"
+#include "configure/configcontroller.h"
 
 #include <KLocalizedString>
 
@@ -11,6 +11,7 @@
 #include <QTest>
 
 using namespace Qt::StringLiterals;
+using namespace Kurodlg::Configure;
 
 class ConfigControllerTest : public QObject
 {
