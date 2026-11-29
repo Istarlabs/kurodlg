@@ -40,6 +40,9 @@ ctest --test-dir build
 cmake --install build
 ```
 
+`python3 Scripts/smoke.py` then starts every mode of the built binary once, offscreen: each window has to come up,
+`--progress` is driven over D-Bus to its end, and the journal must hold no QML error of kurodlg's own windows.
+
 ## RPM
 
 ```bash
