@@ -56,6 +56,9 @@ max = 51
 void FormConfigTest::initTestCase()
 {
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kurodlg"));
+
+    // The messages are checked in English, whatever language the machine runs in.
+    KLocalizedString::setLanguages({u"en_US"_s});
 }
 
 bool FormConfigTest::parse(const char* text, const QString& profile, FormConfig* config, QString* error)

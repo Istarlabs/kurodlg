@@ -53,3 +53,20 @@ target_include_directories(formconfigtest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..
 target_link_libraries(formconfigtest PRIVATE Qt6::Test KF6::I18n tomlplusplus::tomlplusplus)
 
 add_test(NAME formconfigtest COMMAND formconfigtest)
+
+add_executable(configcontrollertest
+    configcontrollertest.cpp
+    ../src/configcontroller.cpp
+    ../src/configcontroller.h
+    ../src/fieldspec.cpp
+    ../src/fieldspec.h
+    ../src/formconfig.cpp
+    ../src/formconfig.h
+    ../src/presetspec.cpp
+    ../src/presetspec.h
+)
+
+target_include_directories(configcontrollertest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(configcontrollertest PRIVATE Qt6::Test Qt6::Qml KF6::I18n tomlplusplus::tomlplusplus)
+
+add_test(NAME configcontrollertest COMMAND configcontrollertest)

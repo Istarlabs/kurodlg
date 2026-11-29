@@ -1,9 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Pascal Klose
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "configcontroller.h"
 #include "fieldspec.h"
 #include "formconfig.h"
 #include "formcontroller.h"
+#include "options.h"
 #include "presetspec.h"
 #include "progresscontroller.h"
 #include "progressdialogadaptor.h"
@@ -136,7 +138,7 @@ namespace
     /// `--file forms.toml [--profile NAME]`: the profile's form, or an empty one without --file.
     bool readFormConfig(const QCommandLineParser& parser, FormConfig* config)
     {
-        const QString fileName = parser.value(u"file"_s);
+        const QString fileName = parser.value(Option::File);
 
         if (fileName.isEmpty())
         {
@@ -151,7 +153,7 @@ namespace
             return false;
         }
 
-        if (QString error; !FormConfig::parse(file.readAll(), fileName, parser.value(u"profile"_s), config, &error))
+        if (QString error; !FormConfig::parse(file.readAll(), fileName, parser.value(Option::Profile), config, &error))
         {
             err() << error << Qt::endl;
             return false;
@@ -188,7 +190,7 @@ namespace
 
         QList<FieldSpec> fields = config.fields;
 
-        for (const QString& spec : parser.values(u"field"_s))
+        for (const QString& spec : parser.values(Option::Field))
         {
             QString error;
             const FieldSpec field = FieldSpec::parse(spec, &error);
@@ -210,7 +212,7 @@ namespace
 
         QList<PresetSpec> presets = config.presets;
 
-        for (const QString& spec : parser.values(u"preset"_s))
+        for (const QString& spec : parser.values(Option::Preset))
         {
             QString error;
             const PresetSpec preset = PresetSpec::parse(spec, &error);
@@ -231,7 +233,8 @@ namespace
         }
 
         // Declared before the engine, so it outlives the window that points at it.
-        FormController controller(parser.isSet(u"form"_s) ? parser.value(u"form"_s) : config.form, fields, presets);
+        FormController controller(parser.isSet(Option::Form) ? parser.value(Option::Form) : config.form, fields,
+                                  presets);
         QQmlEngine engine;
         QQuickWindow* window = openWindow(engine, u"FormWindow"_s, &controller, options);
 
@@ -267,12 +270,12 @@ namespace
     int runTextView(const QCommandLineParser& parser, const WindowOptions& options)
     {
         // Declared before the engine, so it outlives the window that points at it.
-        ProgressController controller(ProgressController::Mode::TextView, parser.value(u"textbox"_s), 100);
+        ProgressController controller(ProgressController::Mode::TextView, parser.value(Option::Textbox), 100);
         controller.setTitle(windowTitle(options));
         controller.setInitialSize(options.width, options.height);
         controller.setHeader(options.header);
 
-        if (const QString fileName = parser.value(u"file"_s); !fileName.isEmpty())
+        if (const QString fileName = parser.value(Option::File); !fileName.isEmpty())
         {
             QFile file(fileName);
 
@@ -328,14 +331,14 @@ namespace
         const int totalSteps = arguments.isEmpty() ? 100 : arguments.first().toInt(&ok);
 
         // Declared before the engine, so it outlives the window that points at it.
-        ProgressController controller(ProgressController::Mode::Progress, parser.value(u"progress"_s),
+        ProgressController controller(ProgressController::Mode::Progress, parser.value(Option::Progress),
                                       ok ? totalSteps : 100);
         controller.setTitle(windowTitle(options));
         controller.setInitialSize(options.width, options.height);
         controller.setHeader(options.header);
-        controller.setDetailsVisible(parser.isSet(u"details"_s));
+        controller.setDetailsVisible(parser.isSet(Option::Details));
 
-        const bool asJob = parser.isSet(u"job"_s);
+        const bool asJob = parser.isSet(Option::Job);
 
         // A job's progress is drawn on the task icon by Plasma itself, so the Unity signal would only draw it twice.
         controller.setLauncher(asJob                            ? QString()
@@ -346,7 +349,7 @@ namespace
 
         QDBusConnection bus = QDBusConnection::sessionBus();
 
-        if (const QString service = parser.value(u"progress-server"_s);
+        if (const QString service = parser.value(Option::ProgressServer);
             !bus.registerService(service) || !bus.registerObject(ObjectPath, &controller))
         {
             err() << i18n("Cannot register \"%1\" on the session bus", service) << Qt::endl;
@@ -377,6 +380,47 @@ namespace
         if (openWindow(engine, u"ProgressWindow"_s, &controller, options) == nullptr)
         {
             return 2;
+        }
+
+        return QApplication::exec();
+    }
+
+    /// `--file forms.toml --configure`: the window that edits the file's profiles.
+    int runConfigure(const QCommandLineParser& parser, const WindowOptions& options)
+    {
+        const QString fileName = parser.value(Option::File);
+
+        if (fileName.isEmpty())
+        {
+            err() << i18n("--configure needs the file to edit: --file PATH") << Qt::endl;
+            return 2;
+        }
+
+        // Declared before the engine, so it outlives the window that points at it.
+        ConfigController controller(fileName);
+
+        if (QString error; !controller.load(&error))
+        {
+            err() << error << Qt::endl;
+            return 2;
+        }
+
+        QQmlEngine engine;
+        QQuickWindow* window = openWindow(engine, u"ConfigureWindow"_s, &controller, options);
+
+        if (window == nullptr)
+        {
+            return 2;
+        }
+
+        if (!options.title.isEmpty())
+        {
+            window->setTitle(options.title);
+        }
+
+        if (options.width > 0 && options.height > 0)
+        {
+            window->resize(options.width, options.height);
         }
 
         return QApplication::exec();
@@ -416,7 +460,7 @@ namespace
         }
 
         KNotification* notification =
-            KNotification::event(KNotification::Notification, windowTitle(options), parser.value(u"passivepopup"_s),
+            KNotification::event(KNotification::Notification, windowTitle(options), parser.value(Option::PassivePopup),
                                  options.icon.isEmpty() ? u"dialog-information"_s : options.icon);
 
         QObject::connect(notification, &KNotification::closed, &QCoreApplication::quit);
@@ -441,7 +485,7 @@ namespace
 
         QStringList arguments = QCoreApplication::arguments().mid(1);
         arguments.prepend(service);
-        arguments.prepend(u"--progress-server"_s);
+        arguments.prepend(Option::argument(Option::ProgressServer));
 
         // The detached dialog inherits stdout and stderr, and it outlives this process by design - so
         // in `handle=$(kurodlg --progress …)` it would hold the command substitution's pipe open and
@@ -519,38 +563,39 @@ int main(int argc, char* argv[])
     about.setupCommandLine(&parser);
 
     parser.addOptions({
-        {u"progress"_s, i18n("Show a progress window and print \"<service> <path>\" to drive it over D-Bus."),
+        {Option::Progress, i18n("Show a progress window and print \"<service> <path>\" to drive it over D-Bus."),
          i18n("text")},
-        {u"form"_s, i18n("Show a form built from the --field arguments."), i18n("text")},
-        {u"field"_s, i18n("A form field, NAME:TYPE:Label[:Default[:Extra]]. Repeatable."), i18n("spec")},
-        {u"preset"_s,
+        {Option::Form, i18n("Show a form built from the --field arguments."), i18n("text")},
+        {Option::Field, i18n("A form field, NAME:TYPE:Label[:Default[:Extra]]. Repeatable."), i18n("spec")},
+        {Option::Preset,
          i18n("Picking CHOICE in the combo FIELD sets the named fields, FIELD:CHOICE:NAME=VALUE[:NAME=VALUE...]. "
               "Repeatable."),
          i18n("spec")},
-        {u"textbox"_s, i18n("Show a window with the text arriving on stdin."), i18n("text")},
-        {u"file"_s,
+        {Option::Textbox, i18n("Show a window with the text arriving on stdin."), i18n("text")},
+        {Option::File,
          i18n("With --textbox: read the text from this file instead of stdin. Otherwise: show the form a TOML "
               "file describes."),
          i18n("path")},
-        {u"profile"_s,
+        {Option::Profile,
          i18n("With --file: the profile to show, for example dolphin.audio. Needed when the file holds "
               "several."),
          i18n("name")},
-        {u"title"_s, i18n("Window title."), i18n("text")},
-        {u"header"_s, i18n("A heading shown inside the dialog, above the label."), i18n("text")},
-        {u"icon"_s, i18n("Window icon, by icon theme name."), i18n("name")},
-        {u"size"_s, i18n("Window size, for example 640x420."), i18n("WxH")},
-        {u"details"_s, i18n("Start with the details area expanded.")},
-        {u"launcher"_s, i18n("Show the progress on this desktop entry's task icon instead of kurodlg's."),
+        {Option::Configure, i18n("With --file: edit the file's profiles in a window. The file need not exist yet.")},
+        {Option::Title, i18n("Window title."), i18n("text")},
+        {Option::Header, i18n("A heading shown inside the dialog, above the label."), i18n("text")},
+        {Option::Icon, i18n("Window icon, by icon theme name."), i18n("name")},
+        {Option::Size, i18n("Window size, for example 640x420."), i18n("WxH")},
+        {Option::Details, i18n("Start with the details area expanded.")},
+        {Option::Launcher, i18n("Show the progress on this desktop entry's task icon instead of kurodlg's."),
          i18n("name")},
-        {u"about"_s, i18n("Show the About page: version, authors, licence and where to report bugs.")},
-        {u"job"_s, i18n("With --progress: no window, show the progress as a Plasma job notification instead.")},
-        {u"passivepopup"_s,
+        {Option::About, i18n("Show the About page: version, authors, licence and where to report bugs.")},
+        {Option::Job, i18n("With --progress: no window, show the progress as a Plasma job notification instead.")},
+        {Option::PassivePopup,
          i18n("Show a notification with this text; an optional TIMEOUT in seconds closes it earlier."), i18n("text")},
     });
 
     // Internal: how the launcher tells the detached dialog which bus name to claim.
-    QCommandLineOption serverOption(u"progress-server"_s, QString(), u"service"_s);
+    QCommandLineOption serverOption(Option::ProgressServer, QString(), u"service"_s);
     serverOption.setFlags(QCommandLineOption::HiddenFromHelp);
     parser.addOption(serverOption);
 
@@ -563,43 +608,48 @@ int main(int argc, char* argv[])
     about.processCommandLine(&parser);
 
     WindowOptions options;
-    options.title = parser.value(u"title"_s);
-    options.header = parser.value(u"header"_s);
-    options.icon = parser.value(u"icon"_s);
-    options.launcher = parser.value(u"launcher"_s);
+    options.title = parser.value(Option::Title);
+    options.header = parser.value(Option::Header);
+    options.icon = parser.value(Option::Icon);
+    options.launcher = parser.value(Option::Launcher);
 
-    if (parser.isSet(u"size"_s) && !readSize(parser.value(u"size"_s), &options))
+    if (parser.isSet(Option::Size) && !readSize(parser.value(Option::Size), &options))
     {
         err() << i18n("--size takes WIDTHxHEIGHT, for example 640x420") << Qt::endl;
         return 2;
     }
 
-    if (parser.isSet(u"form"_s) || (parser.isSet(u"file"_s) && !parser.isSet(u"textbox"_s)))
+    if (parser.isSet(Option::Configure))
+    {
+        return runConfigure(parser, options);
+    }
+
+    if (parser.isSet(Option::Form) || (parser.isSet(Option::File) && !parser.isSet(Option::Textbox)))
     {
         return runForm(parser, options);
     }
 
-    if (parser.isSet(u"textbox"_s))
+    if (parser.isSet(Option::Textbox))
     {
         return runTextView(parser, options);
     }
 
-    if (parser.isSet(u"about"_s))
+    if (parser.isSet(Option::About))
     {
         return runAbout(options);
     }
 
-    if (parser.isSet(u"passivepopup"_s))
+    if (parser.isSet(Option::PassivePopup))
     {
         return runPassivePopup(parser, options);
     }
 
-    if (parser.isSet(u"progress-server"_s))
+    if (parser.isSet(Option::ProgressServer))
     {
         return runProgressServer(parser, options);
     }
 
-    if (parser.isSet(u"progress"_s))
+    if (parser.isSet(Option::Progress))
     {
         return runProgressLauncher();
     }

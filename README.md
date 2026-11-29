@@ -164,6 +164,24 @@ with the file and line rather than being ignored. On the command line, `--form`,
 `--size` win over the profile, and `--field`/`--preset` are added after its own. With `--textbox`,
 `--file` keeps meaning the text to show.
 
+#### `--configure` - edit the profiles in a window
+
+```bash
+kurodlg --file ~/.config/kurodlg/forms.toml --configure
+```
+
+A window over the whole file: a profile picker with *New*, *Duplicate*, *Rename* and *Delete*, and for the
+picked profile its window options, its fields (added, removed, moved up and down, with the keys of their
+type) and its presets. A file that does not exist yet starts empty; saving creates it and its folder.
+
+*Preview* runs the real form of the current profile in a kurodlg of its own and shows what it printed.
+*Save* checks every profile with the same reader `--file` uses, so what it writes is what a form can show,
+and refuses with the reason otherwise. Closing with unsaved changes asks first.
+
+**Saving rewrites the whole file** in the layout shown above. Every profile and value survives, comments
+and hand-made formatting do not - so before the first save the original is copied to `forms.toml.bak`,
+and a file with comments says so at the top of the window.
+
 ### `--textbox` - a command's output in a window
 
 ```bash
