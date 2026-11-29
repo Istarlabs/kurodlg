@@ -11,33 +11,6 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-    /// The name the window switches on; the order of FieldType does not leak into QML.
-    QString typeName(const FieldType type)
-    {
-        switch (type)
-        {
-            case FieldType::Password:
-                return u"password"_s;
-            case FieldType::Int:
-                return u"int"_s;
-            case FieldType::Check:
-                return u"check"_s;
-            case FieldType::Combo:
-                return u"combo"_s;
-            case FieldType::File:
-                return u"file"_s;
-            case FieldType::Dir:
-                return u"dir"_s;
-            case FieldType::Date:
-                return u"date"_s;
-            case FieldType::Text:
-            case FieldType::Invalid:
-                break;
-        }
-
-        return u"text"_s;
-    }
-
     /// What the field starts with.
     QString initialValue(const FieldSpec& field)
     {
@@ -46,7 +19,7 @@ namespace
             case FieldType::Int:
                 return QString::number(qBound(field.minimum, field.number, field.maximum));
             case FieldType::Check:
-                return field.checked ? u"on"_s : u"off"_s;
+                return field.checked ? QString(CheckedText) : QString(UncheckedText);
             case FieldType::Combo:
                 // The default only counts when it is one of the choices; otherwise the combo opens on its
                 // first entry, as a read-only combo does.
@@ -89,7 +62,8 @@ QVariantList FormController::fields() const
     {
         list.append(QVariantMap{
             {u"name"_s, field.name},
-            {u"type"_s, typeName(field.type)},
+            // The name the window switches on; the order of FieldType does not leak into QML.
+            {u"type"_s, fieldTypeName(field.type)},
             {u"label"_s, field.label},
             {u"choices"_s, field.choices},
             {u"minimum"_s, field.minimum},
@@ -153,7 +127,7 @@ void FormController::write(const int index, const QString& value)
             stored = QString::number(qBound(field.minimum, value.toInt(), field.maximum));
             break;
         case FieldType::Check:
-            stored = value == "on"_L1 ? u"on"_s : u"off"_s;
+            stored = value == CheckedText ? QString(CheckedText) : QString(UncheckedText);
             break;
         case FieldType::Combo:
             if (!field.choices.contains(value))

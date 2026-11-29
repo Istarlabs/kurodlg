@@ -3,6 +3,8 @@
 
 #include "formconfig.h"
 
+#include "formkeys.h"
+
 #include <KLocalizedString>
 
 #include <QDate>
@@ -36,7 +38,7 @@ namespace
             case toml::node_type::floating_point:
                 return QString::number(node.as_floating_point()->get());
             case toml::node_type::boolean:
-                return node.as_boolean()->get() ? u"on"_s : u"off"_s;
+                return node.as_boolean()->get() ? QString(CheckedText) : QString(UncheckedText);
             case toml::node_type::date:
             {
                 const toml::date date = node.as_date()->get();
@@ -53,7 +55,7 @@ namespace
     void findProfiles(const toml::table& table, const QString& path,
                       QList<std::pair<QString, const toml::table*>>* found)
     {
-        if (table.contains("field"))
+        if (table.contains(FormKey::toml(FormKey::FieldTable)))
         {
             found->append({path, &table});
         }
@@ -82,11 +84,16 @@ namespace
         }
 
         /// Every key of `entry` must be one of `known`, so a misspelt `defualt` is reported rather than ignored.
-        [[nodiscard]] bool onlyKnownKeys(const toml::table& entry, std::initializer_list<std::string_view> known) const
+        /// A table is let through when `tablesToo` is set: under a profile, it is a profile nested in it.
+        [[nodiscard]] bool onlyKnownKeys(const toml::table& entry, std::initializer_list<QLatin1StringView> known,
+                                         const bool tablesToo = false) const
         {
             for (const auto& [key, node] : entry)
             {
-                if (std::ranges::find(known, key.str()) == known.end())
+                const bool isKnown = std::ranges::any_of(known, [&key](const QLatin1StringView candidate)
+                                                         { return FormKey::toml(candidate) == key.str(); });
+
+                if (!isKnown && !(tablesToo && node.is_table()))
                 {
                     return fail(node, i18n("unknown key \"%1\"", fromToml(key.str())));
                 }
@@ -95,9 +102,9 @@ namespace
         }
 
         /// The string under `key` into `target`, which a missing key leaves as it is; false when it is not text.
-        [[nodiscard]] bool readString(const toml::table& table, std::string_view key, QString* target) const
+        [[nodiscard]] bool readString(const toml::table& table, const QLatin1StringView key, QString* target) const
         {
-            const toml::node* node = table.get(key);
+            const toml::node* node = table.get(FormKey::toml(key));
 
             if (node == nullptr)
             {
@@ -106,7 +113,7 @@ namespace
 
             if (!node->is_string())
             {
-                return fail(*node, i18n("\"%1\" must be a string", fromToml(key)));
+                return fail(*node, i18n("\"%1\" must be a string", QString(key)));
             }
 
             *target = fromToml(node->as_string()->get());
@@ -114,9 +121,9 @@ namespace
         }
 
         /// As readString(), for a whole number.
-        [[nodiscard]] bool readInt(const toml::table& table, std::string_view key, int* target) const
+        [[nodiscard]] bool readInt(const toml::table& table, const QLatin1StringView key, int* target) const
         {
-            const toml::node* node = table.get(key);
+            const toml::node* node = table.get(FormKey::toml(key));
 
             if (node == nullptr)
             {
@@ -125,7 +132,7 @@ namespace
 
             if (!node->is_integer())
             {
-                return fail(*node, i18n("\"%1\" must be a whole number", fromToml(key)));
+                return fail(*node, i18n("\"%1\" must be a whole number", QString(key)));
             }
 
             *target = static_cast<int>(node->as_integer()->get());
@@ -141,15 +148,17 @@ namespace
                 return fail(node, i18n("a field must be a table"));
             }
 
-            if (!onlyKnownKeys(*entry, {"name", "type", "label", "default", "choices", "min", "max"}))
+            if (!onlyKnownKeys(*entry,
+                               {FormKey::Name, FormKey::Type, FormKey::Label, FormKey::Default, FormKey::Choices,
+                                FormKey::Min, FormKey::Max}))
             {
                 return false;
             }
 
             QString typeName;
 
-            if (!readString(*entry, "name", &field->name) || !readString(*entry, "type", &typeName) ||
-                !readString(*entry, "label", &field->label))
+            if (!readString(*entry, FormKey::Name, &field->name) || !readString(*entry, FormKey::Type, &typeName) ||
+                !readString(*entry, FormKey::Label, &field->label))
             {
                 return false;
             }
@@ -174,7 +183,7 @@ namespace
                 field->label = field->name;
             }
 
-            if (const toml::node* value = entry->get("default"))
+            if (const toml::node* value = entry->get(FormKey::toml(FormKey::Default)))
             {
                 field->defaultValue = textOf(*value);
 
@@ -195,7 +204,7 @@ namespace
 
         [[nodiscard]] bool readChoices(const toml::table& entry, FieldSpec* field) const
         {
-            const toml::array* choices = entry.get_as<toml::array>("choices");
+            const toml::array* choices = entry.get_as<toml::array>(FormKey::toml(FormKey::Choices));
 
             if (choices == nullptr || choices->empty())
             {
@@ -237,7 +246,8 @@ namespace
                     return readChoices(entry, field);
                 case FieldType::Int:
                 {
-                    if (!readInt(entry, "min", &field->minimum) || !readInt(entry, "max", &field->maximum))
+                    if (!readInt(entry, FormKey::Min, &field->minimum) ||
+                        !readInt(entry, FormKey::Max, &field->maximum))
                     {
                         return false;
                     }
@@ -253,8 +263,7 @@ namespace
                     break;
                 }
                 case FieldType::Check:
-                    field->checked = field->defaultValue == "on"_L1 || field->defaultValue == "true"_L1 ||
-                        field->defaultValue == "1"_L1;
+                    field->checked = checkedFromText(field->defaultValue).value_or(false);
                     break;
                 case FieldType::File:
                 case FieldType::Dir:
@@ -280,13 +289,14 @@ namespace
                 return fail(node, i18n("a preset must be a table"));
             }
 
-            if (!onlyKnownKeys(*entry, {"field", "choice", "values"}) || !readString(*entry, "field", &preset->field) ||
-                !readString(*entry, "choice", &preset->choice))
+            if (!onlyKnownKeys(*entry, {FormKey::Field, FormKey::Choice, FormKey::Values}) ||
+                !readString(*entry, FormKey::Field, &preset->field) ||
+                !readString(*entry, FormKey::Choice, &preset->choice))
             {
                 return false;
             }
 
-            const toml::table* values = entry->get_as<toml::table>("values");
+            const toml::table* values = entry->get_as<toml::table>(FormKey::toml(FormKey::Values));
 
             if (preset->field.isEmpty() || preset->choice.isEmpty() || values == nullptr)
             {
@@ -311,25 +321,19 @@ namespace
 
         [[nodiscard]] bool readProfile(const toml::table& profile, FormConfig* config) const
         {
-            // Tables are let through: they are the profiles nested under this one.
-            for (const auto& [key, node] : profile)
-            {
-                if (!node.is_table() &&
-                    !std::ranges::contains(
-                        std::initializer_list<std::string_view>{"form", "title", "icon", "size", "field", "preset"},
-                        key.str()))
-                {
-                    return fail(node, i18n("unknown key \"%1\"", fromToml(key.str())));
-                }
-            }
-
-            if (!readString(profile, "form", &config->form) || !readString(profile, "title", &config->title) ||
-                !readString(profile, "icon", &config->icon) || !readString(profile, "size", &config->size))
+            if (!onlyKnownKeys(profile,
+                               {FormKey::Form, FormKey::Title, FormKey::Icon, FormKey::Size, FormKey::FieldTable,
+                                FormKey::PresetTable},
+                               true) ||
+                !readString(profile, FormKey::Form, &config->form) ||
+                !readString(profile, FormKey::Title, &config->title) ||
+                !readString(profile, FormKey::Icon, &config->icon) ||
+                !readString(profile, FormKey::Size, &config->size))
             {
                 return false;
             }
 
-            const toml::array* fields = profile.get_as<toml::array>("field");
+            const toml::array* fields = profile.get_as<toml::array>(FormKey::toml(FormKey::FieldTable));
 
             if (fields == nullptr || fields->empty())
             {
@@ -348,7 +352,7 @@ namespace
                 config->fields.append(field);
             }
 
-            if (const toml::node* presets = profile.get("preset"))
+            if (const toml::node* presets = profile.get(FormKey::toml(FormKey::PresetTable)))
             {
                 if (!presets->is_array())
                 {
@@ -377,8 +381,8 @@ namespace
     };
 } // namespace
 
-bool FormConfig::parse(const QByteArray& text, const QString& source, const QString& profile, FormConfig* config,
-                       QString* error)
+bool FormConfig::parseAll(const QByteArray& text, const QString& source,
+                          QList<std::pair<QString, FormConfig>>* profiles, QString* error)
 {
     toml::table root;
 
@@ -392,8 +396,35 @@ bool FormConfig::parse(const QByteArray& text, const QString& source, const QStr
         return false;
     }
 
-    QList<std::pair<QString, const toml::table*>> profiles;
-    findProfiles(root, QString(), &profiles);
+    QList<std::pair<QString, const toml::table*>> tables;
+    findProfiles(root, QString(), &tables);
+
+    const Reader reader(source, error);
+
+    for (const auto& [name, table] : tables)
+    {
+        FormConfig config;
+
+        if (!reader.readProfile(*table, &config))
+        {
+            return false;
+        }
+
+        profiles->append({name, config});
+    }
+
+    return true;
+}
+
+bool FormConfig::parse(const QByteArray& text, const QString& source, const QString& profile, FormConfig* config,
+                       QString* error)
+{
+    QList<std::pair<QString, FormConfig>> profiles;
+
+    if (!parseAll(text, source, &profiles, error))
+    {
+        return false;
+    }
 
     QStringList names;
 
@@ -424,5 +455,6 @@ bool FormConfig::parse(const QByteArray& text, const QString& source, const QStr
         return false;
     }
 
-    return Reader(source, error).readProfile(*found->second, config);
+    *config = found->second;
+    return true;
 }

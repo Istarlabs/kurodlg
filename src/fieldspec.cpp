@@ -5,43 +5,72 @@
 
 #include <KLocalizedString>
 
+#include <algorithm>
+#include <array>
+#include <utility>
+
 using namespace Qt::StringLiterals;
+
+namespace
+{
+    /// The one place a type is spelt: what the command line and the TOML file say, and what QML switches on.
+    constexpr std::array<std::pair<FieldType, QLatin1StringView>, 8> TypeNames{{
+        {FieldType::Text, "text"_L1},
+        {FieldType::Password, "password"_L1},
+        {FieldType::Int, "int"_L1},
+        {FieldType::Check, "check"_L1},
+        {FieldType::Combo, "combo"_L1},
+        {FieldType::File, "file"_L1},
+        {FieldType::Dir, "dir"_L1},
+        {FieldType::Date, "date"_L1},
+    }};
+
+    /// The short spelling `--field` has always taken for a password.
+    constexpr auto PasswordShortName = "pass"_L1;
+} // namespace
 
 FieldType fieldTypeFromName(const QString& name)
 {
-    if (name == "text"_L1)
-    {
-        return FieldType::Text;
-    }
-    if (name == "pass"_L1 || name == "password"_L1)
+    if (name == PasswordShortName)
     {
         return FieldType::Password;
     }
-    if (name == "int"_L1)
+
+    const auto found = std::ranges::find(TypeNames, name, &std::pair<FieldType, QLatin1StringView>::second);
+    return found == TypeNames.end() ? FieldType::Invalid : found->first;
+}
+
+QString fieldTypeName(const FieldType type)
+{
+    const auto found = std::ranges::find(TypeNames, type, &std::pair<FieldType, QLatin1StringView>::first);
+    return found == TypeNames.end() ? QString(TypeNames.front().second) : QString(found->second);
+}
+
+QStringList fieldTypeNames()
+{
+    QStringList names;
+
+    for (const auto& [_, name] : TypeNames)
     {
-        return FieldType::Int;
+        names.append(name);
     }
-    if (name == "check"_L1)
+
+    return names;
+}
+
+std::optional<bool> checkedFromText(const QStringView text)
+{
+    if (text == CheckedText || text == "true"_L1 || text == "1"_L1)
     {
-        return FieldType::Check;
+        return true;
     }
-    if (name == "combo"_L1)
+
+    if (text == UncheckedText || text == "false"_L1 || text == "0"_L1)
     {
-        return FieldType::Combo;
+        return false;
     }
-    if (name == "file"_L1)
-    {
-        return FieldType::File;
-    }
-    if (name == "dir"_L1)
-    {
-        return FieldType::Dir;
-    }
-    if (name == "date"_L1)
-    {
-        return FieldType::Date;
-    }
-    return FieldType::Invalid;
+
+    return std::nullopt;
 }
 
 namespace
@@ -160,8 +189,7 @@ FieldSpec FieldSpec::parse(const QString& spec, QString* error)
             break;
         }
         case FieldType::Check:
-            field.checked =
-                field.defaultValue == "on"_L1 || field.defaultValue == "true"_L1 || field.defaultValue == "1"_L1;
+            field.checked = checkedFromText(field.defaultValue).value_or(false);
             break;
         default:
             break;

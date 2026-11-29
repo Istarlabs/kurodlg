@@ -63,13 +63,9 @@ namespace
                 return ok && number >= field.minimum && number <= field.maximum ? QString::number(number) : QString();
             }
             case FieldType::Check:
-                if (value == "on"_L1 || value == "true"_L1 || value == "1"_L1)
+                if (const std::optional<bool> checked = checkedFromText(value))
                 {
-                    return u"on"_s;
-                }
-                if (value == "off"_L1 || value == "false"_L1 || value == "0"_L1)
-                {
-                    return u"off"_s;
+                    return *checked ? QString(CheckedText) : QString(UncheckedText);
                 }
                 return {};
             case FieldType::Combo:

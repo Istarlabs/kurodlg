@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include <QLatin1StringView>
 #include <QString>
 #include <QStringList>
+
+#include <optional>
 
 enum class FieldType
 {
@@ -44,3 +47,16 @@ struct FieldSpec
 };
 
 FieldType fieldTypeFromName(const QString& name);
+
+/// The name fieldTypeFromName() reads back; "text" for Invalid.
+QString fieldTypeName(FieldType type);
+
+/// Every type's name, in the order of FieldType, for a picker.
+QStringList fieldTypeNames();
+
+/// How a check field prints its state.
+inline constexpr QLatin1StringView CheckedText("on");
+inline constexpr QLatin1StringView UncheckedText("off");
+
+/// `on`, `true` and `1` are ticked, `off`, `false` and `0` are not; nullopt for anything else.
+std::optional<bool> checkedFromText(QStringView text);

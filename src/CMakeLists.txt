@@ -9,12 +9,16 @@ qt_add_dbus_adaptor(kurodlg_adaptor_SRCS
 
 add_executable(kurodlg
     main.cpp
+    configcontroller.cpp
+    configcontroller.h
     fieldspec.cpp
     fieldspec.h
     formconfig.cpp
     formconfig.h
     formcontroller.cpp
     formcontroller.h
+    formkeys.h
+    options.h
     presetspec.cpp
     presetspec.h
     progresscontroller.cpp
@@ -32,6 +36,7 @@ qt_add_qml_module(kurodlg
     VERSION 1.0
     QML_FILES
         qml/AboutWindow.qml
+        qml/ConfigureWindow.qml
         qml/FormWindow.qml
         qml/ProgressWindow.qml
 )
