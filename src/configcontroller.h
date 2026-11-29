@@ -25,7 +25,7 @@ class ConfigController : public QObject
     QML_UNCREATABLE("Created by main()")
     Q_PROPERTY(QString fileName READ fileName CONSTANT)
     Q_PROPERTY(bool hasComments READ hasComments CONSTANT)
-    Q_PROPERTY(int revision READ revision NOTIFY changed)
+    Q_PROPERTY(QVariantList profiles READ profiles NOTIFY changed)
     Q_PROPERTY(QStringList profileNames READ profileNames NOTIFY changed)
     Q_PROPERTY(QStringList typeNames READ typeNames CONSTANT)
     Q_PROPERTY(bool modified READ modified NOTIFY changed)
@@ -40,7 +40,12 @@ public:
 
     [[nodiscard]] QString fileName() const;
     [[nodiscard]] bool hasComments() const;
+    /// Counts the edits; a test's way to see whether one took.
     [[nodiscard]] int revision() const;
+
+    /// The whole tree, which the window walks by path. A property rather than get(), so a binding that reads it
+    /// depends on it: qmlcachegen drops a bare `controller.revision;` read, and the dependency with it.
+    [[nodiscard]] QVariantList profiles() const;
     [[nodiscard]] QStringList profileNames() const;
 
     /// The field types a field can have, as the file spells them.
@@ -50,7 +55,7 @@ public:
     [[nodiscard]] QString previewOutput() const;
 
     /// The node at `path`, an invalid QVariant when there is none. "" is the list of profiles.
-    Q_INVOKABLE [[nodiscard]] QVariant get(const QString& path) const;
+    [[nodiscard]] QVariant get(const QString& path) const;
 
     /// Replaces the node at `path`.
     Q_INVOKABLE void set(const QString& path, const QVariant& value);

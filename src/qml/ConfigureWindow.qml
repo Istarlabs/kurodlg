@@ -22,10 +22,20 @@ QQC2.ApplicationWindow {
     readonly property var fields: at(base + ".fields") ?? []
     property bool closeConfirmed: false
 
-    /// The node at `path`, read again on every change - reading the revision is what makes a binding depend on it.
+    /// The node at `path` of the controller's tree. Reading `profiles` is what makes a binding that calls this
+    /// depend on every edit.
     function at(path: string): var {
-        controller.revision;
-        return controller.get(path);
+        let node = controller.profiles;
+
+        for (const key of path.split(".")) {
+            if (node === undefined || node === null) {
+                return undefined;
+            }
+
+            node = node[key];
+        }
+
+        return node;
     }
 
     function count(path: string): int {

@@ -447,6 +447,11 @@ int ConfigController::revision() const
     return m_revision;
 }
 
+QVariantList ConfigController::profiles() const
+{
+    return m_profiles.toList();
+}
+
 QStringList ConfigController::profileNames() const
 {
     QStringList names;
