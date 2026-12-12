@@ -64,6 +64,10 @@ qt_add_qml_module(kurodlg
         qml/ProgressWindow.qml
 )
 
+# Bytecode only: the C++ that qmlcachegen generates otherwise uses Qt's private API, which ties the package
+# to one Qt minor version and blocks the system's next Qt update.
+set_target_properties(kurodlg PROPERTIES QT_QMLCACHEGEN_ARGUMENTS "--only-bytecode")
+
 # The distribution's libtomlplusplus is built with exceptions and has only the throwing parse().
 kde_source_files_enable_exceptions(form/formconfig.cpp)
 
