@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kurodlg\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:47+0100\n"
+"POT-Creation-Date: 2026-11-29 20:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "Cannot load the %1 window: %2"
 msgstr ""
 
-#: src/configure/configcontroller.cpp:396 src/qml/ConfigureWindow.qml:59
+#: src/configure/configcontroller.cpp:396 src/qml/ConfigureWindow.qml:60
 #, kde-format
 msgid "(top level)"
 msgstr ""
@@ -446,274 +446,290 @@ msgstr ""
 msgid "About kurodlg"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:62
+#: src/qml/ConfigureWindow.qml:71
 #, kde-format
 msgid "Form profiles – %1"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:90
+#: src/qml/ConfigureWindow.qml:101
 #, kde-format
 msgid "New"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:96
+#: src/qml/ConfigureWindow.qml:107 src/qml/ConfigureWindow.qml:688
 #, kde-format
 msgid "Duplicate"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:103
+#: src/qml/ConfigureWindow.qml:114 src/qml/ConfigureWindow.qml:688
 #, kde-format
 msgid "Rename"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:110
+#: src/qml/ConfigureWindow.qml:121 src/qml/ConfigureWindow.qml:728
 #, kde-format
 msgid "Delete"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:119
+#: src/qml/ConfigureWindow.qml:130
 #, kde-format
 msgid "Preview"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:126
+#: src/qml/ConfigureWindow.qml:137
 #, kde-format
 msgid "Save"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:142
+#: src/qml/ConfigureWindow.qml:140
+#, kde-format
+msgctxt "%1 is a key"
+msgid "Save (%1)"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:155
 #, kde-format
 msgid ""
 "This file has comments. Saving rewrites it without them; the original is "
 "kept as %1.bak."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:161
+#: src/qml/ConfigureWindow.qml:174
 #, kde-format
 msgid ""
 "The preview printed:\n"
 "%1"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:177
+#: src/qml/ConfigureWindow.qml:190
 #, kde-format
 msgid "No profiles yet"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:178
+#: src/qml/ConfigureWindow.qml:191
 #, kde-format
 msgid "A profile is one form: its fields, and the presets of its combos."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:181 src/qml/ConfigureWindow.qml:669
+#: src/qml/ConfigureWindow.qml:194 src/qml/ConfigureWindow.qml:682
 #, kde-format
 msgid "New profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:203
+#: src/qml/ConfigureWindow.qml:216
 #, kde-format
 msgid "Text above the fields:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:204
+#: src/qml/ConfigureWindow.qml:217
 #, kde-format
 msgid "Window title:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:205
+#: src/qml/ConfigureWindow.qml:218
 #, kde-format
 msgid "Icon:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:206
+#: src/qml/ConfigureWindow.qml:219
 #, kde-format
 msgid "Size:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:227
+#: src/qml/ConfigureWindow.qml:240
 #, kde-format
 msgid "Fields"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:232
+#: src/qml/ConfigureWindow.qml:245
 #, kde-format
 msgid "Add field"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:261
+#: src/qml/ConfigureWindow.qml:274
 #, kde-format
 msgid "New field"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:267
+#: src/qml/ConfigureWindow.qml:280
 #, kde-format
 msgid "Move up"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:277
+#: src/qml/ConfigureWindow.qml:290
 #, kde-format
 msgid "Move down"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:287
+#: src/qml/ConfigureWindow.qml:300
 #, kde-format
 msgid "Remove field"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:304
+#: src/qml/ConfigureWindow.qml:317
 #, kde-format
 msgid "Name:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:309
+#: src/qml/ConfigureWindow.qml:322
 #, kde-format
 msgid "what the value is printed under"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:315
+#: src/qml/ConfigureWindow.qml:328
 #, kde-format
 msgid "Type:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:325
+#: src/qml/ConfigureWindow.qml:338
 #, kde-format
 msgid "Label:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:339
+#: src/qml/ConfigureWindow.qml:352
 #, kde-format
 msgid "Choices:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:365
+#: src/qml/ConfigureWindow.qml:378
 #, kde-format
 msgid "Choice %1"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:381
+#: src/qml/ConfigureWindow.qml:394
 #, kde-format
 msgid "Remove choice"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:399
+#: src/qml/ConfigureWindow.qml:412
 #, kde-format
 msgid "Add choice"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:406
+#: src/qml/ConfigureWindow.qml:419
 #, kde-format
 msgid "Default:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:428
+#: src/qml/ConfigureWindow.qml:441
 #, kde-format
 msgid "Minimum:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:442
+#: src/qml/ConfigureWindow.qml:455
 #, kde-format
 msgid "Maximum:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:459
+#: src/qml/ConfigureWindow.qml:472
 #, kde-format
 msgid "Ticked by default"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:496
+#: src/qml/ConfigureWindow.qml:509
 #, kde-format
 msgid "YYYY-MM-DD, empty for today"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:499
+#: src/qml/ConfigureWindow.qml:512
 #, kde-format
 msgid "~/ is your home folder"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:519
+#: src/qml/ConfigureWindow.qml:532
 #, kde-format
 msgid "Presets"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:524
+#: src/qml/ConfigureWindow.qml:537
 #, kde-format
 msgid "Add preset"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:536
+#: src/qml/ConfigureWindow.qml:549
 #, kde-format
 msgid ""
 "Picking a choice in a combo sets other fields to the values listed here."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:562
+#: src/qml/ConfigureWindow.qml:575
 #, kde-format
 msgid "Picking"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:573
+#: src/qml/ConfigureWindow.qml:586
 #, kde-format
 msgid "in"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:584
+#: src/qml/ConfigureWindow.qml:597
 #, kde-format
 msgid "sets:"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:590
+#: src/qml/ConfigureWindow.qml:603
 #, kde-format
 msgid "Remove preset"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:623
+#: src/qml/ConfigureWindow.qml:636
 #, kde-format
 msgid "value, as the form prints it"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:631
+#: src/qml/ConfigureWindow.qml:644
 #, kde-format
 msgid "Remove value"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:642
+#: src/qml/ConfigureWindow.qml:655
 #, kde-format
 msgid "Add value"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:668
+#: src/qml/ConfigureWindow.qml:681
 #, kde-format
 msgid "Duplicate profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:668
+#: src/qml/ConfigureWindow.qml:681
 #, kde-format
 msgid "Rename profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:670
+#: src/qml/ConfigureWindow.qml:683
 #, kde-format
 msgid ""
 "Dots nest a profile, as in dolphin.audio; --profile takes this name. Leave "
 "it empty for the file's top level."
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:697
+#: src/qml/ConfigureWindow.qml:689
+#, kde-format
+msgid "Create"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:694 src/qml/ProgressWindow.qml:145
+#, kde-format
+msgid "Cancel"
+msgstr ""
+
+#: src/qml/ConfigureWindow.qml:723
 #, kde-format
 msgid "Delete profile"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:699
+#: src/qml/ConfigureWindow.qml:725
 #, kde-format
 msgid "Delete the profile \"%1\" with its fields and presets?"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:713
+#: src/qml/ConfigureWindow.qml:740
 #, kde-format
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/qml/ConfigureWindow.qml:714
+#: src/qml/ConfigureWindow.qml:741
 #, kde-format
 msgid "Save the changes to %1 before closing?"
 msgstr ""
@@ -751,11 +767,6 @@ msgstr ""
 #: src/qml/ProgressWindow.qml:142
 #, kde-format
 msgid "Cancelling…"
-msgstr ""
-
-#: src/qml/ProgressWindow.qml:145
-#, kde-format
-msgid "Cancel"
 msgstr ""
 
 #: src/qml/ProgressWindow.qml:145
