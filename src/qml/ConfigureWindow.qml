@@ -8,6 +8,7 @@ import QtQuick.Layouts
 import org.kde.ki18n as KI18n
 import org.kde.kirigami as Kirigami
 
+import net.kurokyuu.istar
 import net.kurokyuu.kurodlg
 
 /// `--file forms.toml --configure`: the profiles of a form file, one at a time, with their fields and presets.
@@ -59,6 +60,14 @@ QQC2.ApplicationWindow {
         return name.length > 0 ? name : translations.i18n("(top level)");
     }
 
+    Shortcut {
+        id: saveKey
+
+        sequences: [StandardKey.Save]
+        enabled: window.controller.modified
+        onActivated: window.controller.save()
+    }
+
     title: translations.i18n("Form profiles – %1", controller.fileName)
     width: Kirigami.Units.gridUnit * 40
     height: Kirigami.Units.gridUnit * 38
@@ -82,6 +91,8 @@ QQC2.ApplicationWindow {
                 enabled: count > 0
                 model: window.controller.profileNames.map(name => window.profileLabel(name))
                 currentIndex: window.current
+                // A new list of names, as after a rename, puts it back to the first one.
+                onModelChanged: currentIndex = Qt.binding(() => window.current)
                 onActivated: index => window.current = index
             }
 
@@ -126,6 +137,8 @@ QQC2.ApplicationWindow {
                 text: translations.i18n("Save")
                 enabled: window.controller.modified
                 onClicked: window.controller.save()
+                QQC2.ToolTip.text: translations.i18nc("%1 is a key", "Save (%1)", saveKey.nativeText)
+                QQC2.ToolTip.visible: hovered
             }
         }
     }
@@ -668,7 +681,20 @@ QQC2.ApplicationWindow {
         title: mode === "rename" ? translations.i18n("Rename profile") : mode === "duplicate" ? translations.i18n("Duplicate profile")
                                                                                  : translations.i18n("New profile")
         subtitle: translations.i18n("Dots nest a profile, as in dolphin.audio; --profile takes this name. Leave it empty for the file's top level.")
-        standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+        standardButtons: Kirigami.Dialog.NoButton
+        customFooterActions: [
+            Kirigami.Action {
+                icon.name: "dialog-ok-apply"
+                text: nameDialog.mode === "rename" ? translations.i18n("Rename") : nameDialog.mode === "duplicate" ? translations.i18n("Duplicate")
+                                                                                                                 : translations.i18n("Create")
+                onTriggered: nameDialog.accept()
+            },
+            Kirigami.Action {
+                icon.name: "dialog-cancel"
+                text: translations.i18n("Cancel")
+                onTriggered: nameDialog.reject()
+            }
+        ]
 
         onAccepted: {
             let index = -1;
@@ -691,7 +717,7 @@ QQC2.ApplicationWindow {
         }
     }
 
-    Kirigami.PromptDialog {
+    ConfirmDialog {
         id: deleteDialog
 
         title: translations.i18n("Delete profile")
@@ -699,7 +725,8 @@ QQC2.ApplicationWindow {
                   ? translations.i18n("Delete the profile \"%1\" with its fields and presets?",
                          window.profileLabel(window.controller.profileNames[window.current] ?? ""))
                   : ""
-        standardButtons: Kirigami.Dialog.Yes | Kirigami.Dialog.No
+        verb: translations.i18n("Delete")
+        verbIcon: "edit-delete"
 
         onAccepted: {
             window.controller.remove(String(window.current));

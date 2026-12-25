@@ -16,7 +16,8 @@ include(external/istar-common/cmake/IstarProject.cmake)
 istar_git_version()
 istar_kde_defaults(${KF_MIN_VERSION})
 
-# Istar::Kirigami: the Quick Controls style, the About data, the progress bar on the task.
+# Istar::Kirigami: the Quick Controls style, the About data, the progress bar on the task. Istar::Quick: the shared
+# QML parts.
 set(ISTAR_COMMON_KIRIGAMI ON)
 add_subdirectory(external/istar-common)
 

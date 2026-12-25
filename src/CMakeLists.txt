@@ -89,6 +89,7 @@ target_link_libraries(kurodlg PRIVATE
     KF6::WindowSystem
     tomlplusplus::tomlplusplus
     Istar::Kirigami
+    Istar::Quick
 )
 
 install(TARGETS kurodlg ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
